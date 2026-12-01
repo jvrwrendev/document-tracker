@@ -1,0 +1,54 @@
+[1mdiff --git a/frontend/src/app/App.tsx b/frontend/src/app/App.tsx[m
+[1mindex 09a4bf4..110800f 100644[m
+[1m--- a/frontend/src/app/App.tsx[m
+[1m+++ b/frontend/src/app/App.tsx[m
+[36m@@ -1,10 +1,10 @@[m
+[31m-﻿import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';[m
+[32m+[m[32mimport { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';[m
+ import { AuthProvider } from '@/features/authentication/hooks/useAuth';[m
+ import { ToastProvider } from '@/hooks/useToast';[m
+ import { ConfirmDialogProvider } from '@/components/ui/ConfirmDialog';[m
+ import { AppLayout } from '@/components/layout/AppLayout';[m
+ import { ProtectedRoute } from '@/components/layout/ProtectedRoute';[m
+[31m-import { TicketingSystemProvider } from '@/ticketing/hooks/useSystem';[m
+[32m+[m[32mimport { TicketingSystemProvider } from '@/features/ticketing/hooks/useSystem';[m
+ [m
+ import { LoginPage } from '@/features/authentication/pages/LoginPage';[m
+ import { VerifyEmailPage } from '@/features/authentication/pages/VerifyEmailPage';[m
+[36m@@ -30,10 +30,7 @@[m [mimport { AuditLogsPage } from '@/features/system-admin/audit-logs/pages/AuditLog[m
+ import { SettingsPage } from '@/features/profile/pages/SettingsPage';[m
+ import { NotificationsPage } from '@/features/notifications/pages/NotificationsPage';[m
+ import { RECIPIENT_TRACKING_ROLES } from '@/constants';[m
+[31m-import { TicketingDashboardPage } from '@/ticketing/pages/TicketingDashboardPage';[m
+[31m-import { ServiceRequestsPage } from '@/ticketing/pages/ServiceRequestsPage';[m
+[31m-import { BorrowSlipsPage } from '@/ticketing/pages/BorrowSlipsPage';[m
+[31m-import { TicketingAccountPage } from '@/ticketing/pages/TicketingAccountPage';[m
+[32m+[m[32mimport { TicketingApp } from '@/features/ticketing/TicketingApp';[m
+ [m
+ export function App() {[m
+   return ([m
+[36m@@ -169,22 +166,9 @@[m [mfuture={{[m
+                 <Route path="/notifications" element={<NotificationsPage />} />[m
+                 <Route path="/settings" element={<SettingsPage />} />[m
+ [m
+[31m-                <Route path="/ticketing" element={<Navigate to="/ticketing/dashboard" replace />} />[m
+                 <Route[m
+[31m-                  path="/ticketing/dashboard"[m
+[31m-                  element={<ProtectedRoute><TicketingDashboardPage /></ProtectedRoute>}[m
+[31m-                />[m
+[31m-                <Route[m
+[31m-                  path="/ticketing/service-requests"[m
+[31m-                  element={<ProtectedRoute><ServiceRequestsPage /></ProtectedRoute>}[m
+[31m-                />[m
+[31m-                <Route[m
+[31m-                  path="/ticketing/borrow-slips"[m
+[31m-                  element={<ProtectedRoute><BorrowSlipsPage /></ProtectedRoute>}[m
+[31m-                />[m
+[31m-                <Route[m
+[31m-                  path="/ticketing/account"[m
+[31m-                  element={<ProtectedRoute><TicketingAccountPage /></ProtectedRoute>}[m
+[32m+[m[32m                  path="/ticketing/*"[m
+[32m+[m[32m                  element={<ProtectedRoute><TicketingApp /></ProtectedRoute>}[m
+                 />[m
+               </Route>[m
+ [m
