@@ -1,0 +1,1265 @@
+/* ==========================================================================
+   Dashboard — KPI cards, operational tables, charts and panels
+   ========================================================================== */
+
+.ticketing-app .dashboard-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ticketing-app .dashboard-page .page-header {
+  margin-bottom: 4px;
+}
+
+.ticketing-app .dashboard-filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ticketing-app .dashboard-filter-range .filter-select__control {
+  min-width: 152px;
+}
+
+.ticketing-app .dashboard-filter-type .filter-select__control {
+  min-width: 172px;
+}
+
+/* --------------------------------------------------------------------------
+   KPI stat cards
+   -------------------------------------------------------------------------- */
+
+.ticketing-app .stats-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ticketing-app .stat-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 16px;
+  border: 1px solid var(--t-border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  text-align: left;
+  overflow: hidden;
+  transition: border-color var(--fast) var(--ease), background var(--fast) var(--ease);
+}
+
+.ticketing-app .stat-card:hover {
+  border-color: var(--border-strong);
+  background: var(--surface);
+}
+
+.ticketing-app .stat-card:active {
+  background: var(--panel-soft);
+}
+
+.ticketing-app .stat-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ticketing-app .stat-card__label {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+.ticketing-app .stat-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border: 1px solid var(--t-border);
+  border-radius: var(--radius-md);
+  background: var(--panel-soft);
+  color: var(--text-secondary);
+}
+
+.ticketing-app .stat-card--total .stat-card__icon {
+  background: var(--brand-50);
+  border-color: var(--brand-200);
+  color: var(--brand-700);
+}
+
+.ticketing-app .stat-card--pending .stat-card__icon {
+  background: var(--pending-bg);
+  border-color: var(--pending-border);
+  color: var(--pending-text);
+}
+
+.ticketing-app .stat-card--approved .stat-card__icon,
+.ticketing-app .stat-card--completed .stat-card__icon {
+  background: var(--approved-bg);
+  border-color: var(--approved-border);
+  color: var(--approved-text);
+}
+
+.ticketing-app .stat-card--progress .stat-card__icon {
+  background: var(--progress-bg);
+  border-color: var(--progress-border);
+  color: var(--progress-text);
+}
+
+.ticketing-app .stat-card--rejected .stat-card__icon {
+  background: var(--rejected-bg);
+  border-color: var(--rejected-border);
+  color: var(--rejected-text);
+}
+
+.ticketing-app .stat-card__value {
+  margin-top: 14px;
+  color: var(--text);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.ticketing-app .stat-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+.ticketing-app .stat-card__meta--delta {
+  color: var(--text-secondary);
+}
+
+.ticketing-app .stat-card--skeleton {
+  cursor: default;
+  gap: 10px;
+  min-height: 118px;
+}
+
+/* --------------------------------------------------------------------------
+   Dashboard grids
+   -------------------------------------------------------------------------- */
+
+.ticketing-app .dashboard-grid {
+  display: grid;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.ticketing-app .dashboard-grid--main {
+  grid-template-columns: minmax(0, 1.72fr) minmax(0, 0.96fr);
+}
+
+.ticketing-app .dashboard-grid--charts {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+}
+
+.ticketing-app .dashboard-grid--lower {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ticketing-app .recent-requests-card,
+.ticketing-app .pending-card,
+.ticketing-app .activities-card,
+.ticketing-app .overdue-card,
+.ticketing-app .workload-card,
+.ticketing-app .trends-card,
+.ticketing-app .distribution-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ticketing-app .recent-requests-search {
+  width: 190px;
+}
+
+/* Fixed layout keeps the dashboard table inside its card at every width;
+   the request summary and office line truncate instead of pushing columns out. */
+.ticketing-app .recent-requests-card .table {
+  table-layout: fixed;
+}
+
+.ticketing-app .recent-requests-card .request-cell__summary {
+  max-width: none;
+}
+
+/* --------------------------------------------------------------------------
+   Pending approvals panel
+   -------------------------------------------------------------------------- */
+
+.ticketing-app .approval-list {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.ticketing-app .approval-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--border-subtle);
+  background: transparent;
+  text-align: left;
+  transition: background var(--fast) var(--ease);
+}
+
+.ticketing-app .approval-item:hover {
+  background: var(--row-hover);
+}
+
+.ticketing-app .approval-item:last-child {
+  border-bottom: 0;
+}
+
+.ticketing-app .approval-item--skeleton {
+  gap: 10px;
+}
+
+.ticketing-app .approval-item__skeleton-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ticketing-app .approval-item__icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-md);
+  background: var(--brand-50);
+  color: var(--brand-700);
+}
+
+.ticketing-app .approval-item__icon--repair {
+  background: var(--brand-50);
+  color: var(--brand-700);
+}
+
+.ticketing-app .approval-item__icon--cctv {
+  background: var(--progress-bg);
+  color: var(--progress-text);
+}
+
+.ticketing-app .approval-item__icon--borrow {
+  background: var(--pending-bg);
+  color: var(--pending-text);
+}
+
+.ticketing-app .approval-item__content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ticketing-app .approval-item__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ticketing-app .approval-item__ticket {
+  color: var(--text);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.ticketing-app .approval-item__wait {
+  flex-shrink: 0;
+  color: var(--text-subtle);
+  font-size: 10.5px;
+}
+
+.ticketing-app .approval-item__summary {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.ticketing-app .approval-item__meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.ticketing-app .approval-item__chevron {
+  flex-shrink: 0;
+  color: var(--border-strong);
+  transition: color var(--fast) var(--ease), transform var(--fast) var(--ease);
+}
+
+.ticketing-app .approval-item:hover .approval-item__chevron {
+  color: var(--brand-600);
+  transform: translateX(1px);
+}
+
+.ticketing-app .pending-card__empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ticketing-app .pending-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding: 9px 16px;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--panel-soft);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+.ticketing-app .pending-card__footer-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.ticketing-app .pending-card__footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--brand-600);
+  font-size: 11.5px;
+  font-weight: 600;
+  transition: color var(--fast) var(--ease);
+}
+
+.ticketing-app .pending-card__footer-link:hover {
+  color: var(--brand-700);
+}
+
+/* --------------------------------------------------------------------------
+   Request distribution donut
+   -------------------------------------------------------------------------- */
+
+.ticketing-app .distribution {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px 8px;
+}
+
+.ticketing-app .distribution__chart {
+  position: relative;
+  flex-shrink: 0;
+  width: 176px;
+  height: 176px;
+}
+
+.ticketing-app .distribution__segment {
+  cursor: pointer;
+  transition: stroke-width 140ms var(--ease), opacity 140ms var(--ease);
+  outline: none;
+}
+
+.ticketing-app .distribution__segment:focus-visible {
+  stroke-width: 24;
+}
+
+.ticketing-app .distribution__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  text-align: center;
+}
+
+.ticketing-app .distribution__center-value {
+  color: var(--text);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.ticketing-app .distribution__center-label {
+  max-width: 96px;
+  margin-top: 3px;
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ticketing-app .distribution__legend {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ticketing-app .distribution-legend {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  padding: 6px 7px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  text-align: left;
+  transition: background var(--fast) var(--ease), border-color var(--fast) var(--ease);
+}
+
+.ticketing-app .distribution-legend:hover {
+  background: var(--panel-soft);
+}
+
+.ticketing-app .distribution-legend.is-active {
+  background: var(--panel);
+  border-color: var(--t-border);
+}
+
+.ticketing-app .distribution-legend__dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.ticketing-app .distribution-legend__label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.ticketing-app .distribution-legend.is-active .distribution-legend__label {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.ticketing-app .distribution-legend__value {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  flex-shrink: 0;
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ticketing-app .distribution-legend__percent {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.ticketing-app .distribution-loading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+}
+
+.ticketing-app .distribution-loading__legend {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ticketing-app .distribution-empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+.ticketing-app .chart-hint {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: auto;
+  padding: 9px 18px 11px;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+/* --------------------------------------------------------------------------
+   Monthly trends chart
+   -------------------------------------------------------------------------- */
+
+.ticketing-app .trend-legend {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.ticketing-app .trend-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 7px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 500;
+  transition: background var(--fast) var(--ease), opacity var(--fast) var(--ease),
+    border-color var(--fast) var(--ease);
+}
+
+.ticketing-app .trend-legend__item:hover {
+  background: var(--panel);
+}
+
+.ticketing-app .trend-legend__item.is-hidden {
+  opacity: 0.45;
+  text-decoration: line-through;
+  text-decoration-color: var(--text-muted);
+}
+
+.ticketing-app .trend-legend__line {
+  width: 12px;
+  height: 2.5px;
+  border-radius: 2px;
+}
+
+.ticketing-app .trend-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 25px;
+  padding: 0 5px 0 9px;
+  border: 1px solid var(--brand-200);
+  border-radius: var(--radius-full);
+  background: var(--brand-50);
+  color: var(--brand-700);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.ticketing-app .trend-filter-chip button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--brand-700);
+  transition: background var(--fast) var(--ease), color var(--fast) var(--ease);
+}
+
+.ticketing-app .trend-filter-chip button:hover {
+  background: var(--brand-100);
+  color: var(--brand-800);
+}
+
+.ticketing-app .trends-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 16px 10px;
+}
+
+.ticketing-app .trend-chart {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.ticketing-app .trend-chart__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.ticketing-app .trend-chart__grid {
+  stroke: var(--border-subtle);
+  stroke-width: 1;
+}
+
+.ticketing-app .trend-chart__label {
+  fill: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  font-weight: 500;
+}
+
+.ticketing-app .trend-chart__label--x {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.ticketing-app .trend-chart__line {
+  transition: opacity var(--fast) var(--ease);
+}
+
+.ticketing-app .trend-chart__guide {
+  stroke: var(--border-strong);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.ticketing-app .trend-chart__hit {
+  cursor: crosshair;
+  outline: none;
+}
+
+.ticketing-app .trend-chart__hit:focus-visible {
+  fill: rgba(93, 109, 241, 0.06);
+}
+
+.ticketing-app .trend-chart__caption {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.ticketing-app .trend-chart__caption-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+
+.ticketing-app .trend-tooltip {
+  position: absolute;
+  top: 4px;
+  z-index: 5;
+  width: 180px;
+  padding: 9px 10px;
+  border: 1px solid var(--t-border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  transform: translateX(-50%);
+  pointer-events: none;
+  animation: fade-in 90ms var(--ease);
+}
+
+.ticketing-app .trend-tooltip__month {
+  margin-bottom: 5px;
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.ticketing-app .trend-tooltip__row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 1.5px 0;
+  color: var(--text-secondary);
+  font-size: 10.5px;
+}
+
+.ticketing-app .trend-tooltip__row span:nth-child(2) {
+  flex: 1;
+}
+
+.ticketing-app .trend-tooltip__row strong {
+  color: var(--text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ticketing-app .trend-tooltip__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.ticketing-app .trend-tooltip__total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 5px;
+  padding-top: 5px;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.ticketing-app .trend-tooltip__total strong {
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ticketing-app .trends-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 46px 24px;
+  text-align: center;
+}
+
+.ticketing-app .trends-empty__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 11px;
+  border: 1px solid var(--t-border);
+  border-radius: var(--radius-md);
+  background: var(--panel-soft);
+  color: var(--text-subtle);
+}
+
+.ticketing-app .trends-empty__title {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ticketing-app .trends-empty__text {
+  max-width: 300px;
+  margin-top: 3px;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   Technician workload
+   -------------------------------------------------------------------------- */
+
+.ticketing-app .workload-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.ticketing-app .workload-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ticketing-app .workload-row:last-child {
+  border-bottom: 0;
+}
+
+.ticketing-app .workload-row--skeleton {
+  align-items: center;
+}
+
+.ticketing-app .workload-row__skeleton {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ticketing-app .workload-row__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.ticketing-app .workload-row__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+
+.ticketing-app .workload-row__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ticketing-app .workload-row__track {
+  position: relative;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--panel);
+  overflow: hidden;
+}
+
+.ticketing-app .workload-row__fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--brand-500);
+  transition: width 420ms var(--ease);
+}
+
+.ticketing-app .workload-row__fill.is-low {
+  background: var(--brand-300);
+}
+
+.ticketing-app .workload-row__fill.is-medium {
+  background: var(--brand-500);
+}
+
+.ticketing-app .workload-row__fill.is-high {
+  background: var(--brand-600);
+}
+
+.ticketing-app .workload-row__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.ticketing-app .workload-row__meta strong {
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ticketing-app .workload-empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ticketing-app .workload-card__note {
+  margin-top: auto;
+  padding: 9px 16px 11px;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+/* --------------------------------------------------------------------------
+   Recent activity
+   -------------------------------------------------------------------------- */
+
+.ticketing-app .activity-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.ticketing-app .activity-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ticketing-app .activity-item:last-child {
+  border-bottom: 0;
+}
+
+.ticketing-app .activity-item__icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-md);
+  background: var(--brand-50);
+  color: var(--brand-700);
+}
+
+.ticketing-app .activity-item__icon--approve {
+  background: var(--approved-bg);
+  color: var(--approved-text);
+}
+
+.ticketing-app .activity-item__icon--reject {
+  background: var(--rejected-bg);
+  color: var(--rejected-text);
+}
+
+.ticketing-app .activity-item__icon--assign,
+.ticketing-app .activity-item__icon--schedule {
+  background: var(--progress-bg);
+  color: var(--progress-text);
+}
+
+.ticketing-app .activity-item__icon--release,
+.ticketing-app .activity-item__icon--return {
+  background: var(--pending-bg);
+  color: var(--pending-text);
+}
+
+.ticketing-app .activity-item__icon--verify {
+  background: var(--approved-bg);
+  color: var(--approved-text);
+}
+
+.ticketing-app .activity-item__skeleton {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 3px;
+}
+
+.ticketing-app .activity-item__content {
+  flex: 1;
+  min-width: 0;
+  padding-top: 1px;
+}
+
+.ticketing-app .activity-item__text {
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.ticketing-app .activity-item__text strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.ticketing-app .activity-item__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 10.5px;
+}
+
+.ticketing-app .activity-item__record {
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.ticketing-app .activity-item__module {
+  padding: 0 5px;
+  border-radius: var(--radius-xs);
+  background: var(--panel);
+  border: 1px solid var(--t-border);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.ticketing-app .activities-card__note {
+  margin-top: auto;
+  padding: 9px 16px 11px;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+/* --------------------------------------------------------------------------
+   Overdue equipment returns
+   -------------------------------------------------------------------------- */
+
+.ticketing-app .overdue-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.ticketing-app .overdue-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 11px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--border-subtle);
+  background: transparent;
+  text-align: left;
+  transition: background var(--fast) var(--ease);
+}
+
+.ticketing-app .overdue-item:hover {
+  background: var(--row-hover);
+}
+
+.ticketing-app .overdue-item:last-child {
+  border-bottom: 0;
+}
+
+.ticketing-app .overdue-item__icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  background: var(--rejected-bg);
+  color: var(--rejected-text);
+}
+
+.ticketing-app .overdue-item__content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ticketing-app .overdue-item__skeleton {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ticketing-app .overdue-item__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ticketing-app .overdue-item__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ticketing-app .overdue-pill {
+  flex-shrink: 0;
+  padding: 1px 6px;
+  border: 1px solid var(--rejected-border);
+  border-radius: var(--radius-xs);
+  background: var(--rejected-bg);
+  color: var(--rejected-text);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.ticketing-app .overdue-item__meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.ticketing-app .overdue-item__due {
+  color: var(--text-subtle);
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+.ticketing-app .overdue-item__chevron {
+  flex-shrink: 0;
+  color: var(--border-strong);
+  transition: color var(--fast) var(--ease), transform var(--fast) var(--ease);
+}
+
+.ticketing-app .overdue-item:hover .overdue-item__chevron {
+  color: var(--brand-600);
+  transform: translateX(1px);
+}
+
+.ticketing-app .overdue-empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ticketing-app .overdue-card__note {
+  margin-top: auto;
+  padding: 9px 16px 11px;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1360px) {
+  .ticketing-app .stats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ticketing-app .dashboard-grid--lower {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ticketing-app .overdue-card {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 1180px) {
+  .ticketing-app .dashboard-grid--main,
+  .ticketing-app .dashboard-grid--charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ticketing-app .distribution {
+    justify-content: center;
+  }
+
+  .ticketing-app .distribution__legend {
+    max-width: 340px;
+  }
+}
+
+@media (max-width: 900px) {
+  .ticketing-app .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ticketing-app .dashboard-grid--lower {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ticketing-app .overdue-card {
+    grid-column: auto;
+  }
+
+  .ticketing-app .dashboard-filters {
+    flex-wrap: wrap;
+  }
+
+  .ticketing-app .recent-requests-search {
+    width: 170px;
+  }
+
+  .ticketing-app .trends-card .card-header {
+    flex-direction: column;
+  }
+
+  .ticketing-app .trend-legend {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .ticketing-app .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .ticketing-app .stat-card {
+    padding: 13px;
+  }
+
+  .ticketing-app .stat-card__value {
+    font-size: 22px;
+  }
+
+  .ticketing-app .stat-card__icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .ticketing-app .distribution {
+    flex-direction: column;
+    padding: 14px 16px 4px;
+  }
+
+  .ticketing-app .distribution__legend {
+    width: 100%;
+    max-width: none;
+  }
+
+  .ticketing-app .chart-hint {
+    justify-content: center;
+  }
+
+  .ticketing-app .recent-requests-search {
+    width: 100%;
+  }
+
+  .ticketing-app .trend-tooltip {
+    display: none;
+  }
+
+  .ticketing-app .dashboard-filters {
+    width: 100%;
+  }
+
+  .ticketing-app .dashboard-filters .filter-select,
+  .ticketing-app .dashboard-filters .filter-select__control {
+    flex: 1;
+    width: 100%;
+  }
+
+  .ticketing-app .dashboard-filters .icon-btn {
+    flex-shrink: 0;
+  }
+}

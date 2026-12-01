@@ -1,0 +1,111 @@
+/* ==========================================================================
+   ITSD Admin Console — Design Tokens
+   City Government of Valencia · Information Technology Services Division
+
+   Flat, border-driven enterprise system:
+   • Zero shadows — depth comes from surface contrast + 1px hairline borders
+   • Indigo brand scale paired with cool slate neutrals
+   • Tinted semantic badges (bg-*-50 / text-*-700 / border-*-200)
+   ========================================================================== */
+
+.ticketing-app {
+  /* Brand — indigo scale */
+  --brand-50: #f0f4ff;
+  --brand-100: #e0e9ff;
+  --brand-200: #c7d5fe;
+  --brand-300: #a4b6fc;
+  --brand-400: #8093f8;
+  --brand-500: #5d6df1;
+  --brand-600: #4449e0;
+  --brand-700: #3838c1;
+  --brand-800: #30309c;
+  --brand-900: #2c2f7a;
+  --brand-950: #1c1d4d;
+
+  /* Back-compat aliases consumed by existing component styles */
+  --navy-950: var(--brand-950);
+  --navy-900: #ffffff; /* sidebar surface */
+  --navy-800: #f8fafc;
+  --navy-700: #eef2f6; /* sidebar accent */
+  --navy-600: var(--brand-600); /* primary actions, links, active states */
+  --navy-500: var(--brand-700); /* primary hover */
+  --t-accent: var(--brand-600);
+  --accent-strong: var(--brand-700);
+  --logo-yellow: #f2c230;
+
+  /* Surfaces */
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --panel: #f1f5f9;
+  --panel-soft: #f8fafc;
+  --table-head: #f8fafc;
+  --hover: #f1f5f9;
+  --row-hover: #f8fafc;
+
+  /* Borders */
+  --t-border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --border-subtle: #f1f5f9;
+  --t-sidebar-border: #e1e7ef;
+
+  /* Text */
+  --text: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-subtle: #94a3b8;
+  --white: #ffffff;
+
+  /* Feedback / status (tinted formula) */
+  --pending-bg: #fffbeb;
+  --pending-text: #b45309;
+  --pending-border: #fde68a;
+  --approved-bg: #ecfdf5;
+  --approved-text: #047857;
+  --approved-border: #a7f3d0;
+  --progress-bg: #eff6ff;
+  --progress-text: #1d4ed8;
+  --progress-border: #bfdbfe;
+  --completed-bg: #ecfdf5;
+  --completed-text: #047857;
+  --completed-border: #a7f3d0;
+  --rejected-bg: #fff1f2;
+  --rejected-text: #be123c;
+  --rejected-border: #fecdd3;
+  --cancelled-bg: #f1f5f9;
+  --cancelled-text: #334155;
+  --cancelled-border: #e2e8f0;
+  --danger: #e11d48;
+  --danger-strong: #be123c;
+  --success: #059669;
+  --warning: #d97706;
+  --focus-ring: rgba(93, 109, 241, 0.3);
+
+  /* Layout */
+  --sidebar-w: 256px;
+  --sidebar-w-collapsed: 48px;
+  --header-h: 64px;
+  --content-max: 1600px;
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-full: 999px;
+
+  /* Elevation — disabled globally (flat design) */
+  --shadow-xs: none;
+  --shadow-card: none;
+  --shadow-raised: none;
+  --shadow-pop: none;
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.65, 0.35, 1);
+  --fast: 150ms;
+  --base: 200ms;
+}

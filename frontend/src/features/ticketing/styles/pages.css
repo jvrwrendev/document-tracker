@@ -1,0 +1,676 @@
+/* ==========================================================================
+   Pages — module preview, signed out, not found, error fallback
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Module preview
+   -------------------------------------------------------------------------- */
+
+.ticketing-app .preview-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ticketing-app .preview-page .page-header {
+  margin-bottom: 2px;
+}
+
+.ticketing-app .preview-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ticketing-app .preview-filterbar {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 14px;
+  border: 1px solid var(--t-border);
+  border-radius: var(--radius-md);
+  background: var(--panel-soft);
+}
+
+.ticketing-app .preview-filterbar__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--t-border);
+  color: var(--brand-700);
+}
+
+.ticketing-app .preview-filterbar__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.ticketing-app .preview-filterbar__title {
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ticketing-app .preview-filterbar__chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.ticketing-app .filter-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 21px;
+  padding: 0 7px;
+  border: 1px solid var(--t-border);
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
+.ticketing-app .filter-chip--count {
+  background: var(--brand-50);
+  border-color: var(--brand-200);
+  color: var(--brand-700);
+  font-weight: 600;
+}
+
+.ticketing-app .preview-filterbar__clear {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  height: 30px;
+  padding: 0 9px;
+  border: 1px solid var(--t-border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: 500;
+  transition: background var(--fast) var(--ease), color var(--fast) var(--ease),
+    border-color var(--fast) var(--ease);
+}
+
+.ticketing-app .preview-filterbar__clear:hover {
+  background: var(--panel);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.ticketing-app .preview-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ticketing-app .preview-metric {
+  padding: 16px;
+  border: 1px solid var(--t-border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.ticketing-app .preview-metric__label {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+.ticketing-app .preview-metric__value {
+  margin-top: 8px;
+  color: var(--text);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.ticketing-app .preview-metric__value--compact {
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+
+.ticketing-app .preview-metric__hint {
+  margin-top: 5px;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.ticketing-app .preview-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.ticketing-app .feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.ticketing-app .feature-list__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ticketing-app .feature-list__check {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  border-radius: var(--radius-xs);
+  background: var(--brand-50);
+  color: var(--brand-700);
+}
+
+.ticketing-app .roadmap {
+  display: flex;
+  flex-direction: column;
+}
+
+.ticketing-app .roadmap__item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 0;
+}
+
+.ticketing-app .roadmap__item + .roadmap__item {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.ticketing-app .roadmap__number {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--t-border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ticketing-app .roadmap__item.is-complete .roadmap__number {
+  background: var(--approved-bg);
+  border-color: var(--approved-border);
+  color: var(--approved-text);
+}
+
+.ticketing-app .roadmap__item.is-next .roadmap__number {
+  background: var(--brand-600);
+  border-color: var(--brand-600);
+  color: var(--white);
+}
+
+.ticketing-app .roadmap__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.ticketing-app .roadmap__name {
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.ticketing-app .roadmap__item.is-complete .roadmap__name,
+.ticketing-app .roadmap__item.is-next .roadmap__name {
+  color: var(--text);
+}
+
+.ticketing-app .roadmap__detail {
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.ticketing-app .roadmap__status {
+  flex-shrink: 0;
+  padding-top: 1px;
+  color: var(--text-subtle);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.ticketing-app .roadmap__item.is-complete .roadmap__status {
+  color: var(--approved-text);
+}
+
+.ticketing-app .roadmap__item.is-next .roadmap__status {
+  color: var(--brand-700);
+}
+
+.ticketing-app .roadmap__note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--approved-border);
+  border-radius: var(--radius-sm);
+  background: var(--approved-bg);
+  color: var(--approved-text);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.ticketing-app .preview-footnote {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 14px;
+  border: 1px solid var(--t-border);
+  border-radius: var(--radius-md);
+  background: var(--panel-soft);
+}
+
+.ticketing-app .preview-footnote__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--t-border);
+  color: var(--text-muted);
+}
+
+.ticketing-app .preview-footnote__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.ticketing-app .preview-footnote__text p:first-child {
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ticketing-app .preview-footnote__text p:last-child {
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+/* --------------------------------------------------------------------------
+   Not found
+   -------------------------------------------------------------------------- */
+
+.ticketing-app .notfound-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - var(--header-h) - 120px);
+  padding: 24px 0;
+}
+
+.ticketing-app .notfound-card {
+  width: 100%;
+  max-width: 460px;
+  padding: 34px 32px 30px;
+  text-align: center;
+}
+
+.ticketing-app .notfound-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 15px;
+  border: 1px solid var(--brand-200);
+  border-radius: var(--radius-xl);
+  background: var(--brand-50);
+  color: var(--brand-700);
+}
+
+.ticketing-app .notfound-card__eyebrow {
+  color: var(--brand-700);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ticketing-app .notfound-card__title {
+  margin-top: 5px;
+  color: var(--text);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.ticketing-app .notfound-card__text {
+  max-width: 360px;
+  margin: 7px auto 0;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.ticketing-app .notfound-card__actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+/* --------------------------------------------------------------------------
+   Signed out
+   -------------------------------------------------------------------------- */
+
+.ticketing-app .signed-out {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(93, 109, 241, 0.08), transparent 42%),
+    radial-gradient(circle at 88% 92%, rgba(68, 73, 224, 0.06), transparent 46%),
+    var(--bg);
+}
+
+.ticketing-app .signed-out::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(15, 23, 42, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.025) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(circle at 50% 45%, black, transparent 78%);
+  pointer-events: none;
+}
+
+.ticketing-app .signed-out__header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 32px;
+}
+
+.ticketing-app .signed-out__brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.ticketing-app .signed-out__brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.ticketing-app .signed-out__brand-name {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+}
+
+.ticketing-app .signed-out__brand-name span {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.ticketing-app .signed-out__brand-sub {
+  color: var(--text-muted);
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+.ticketing-app .signed-out__division {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.ticketing-app .signed-out__main {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.ticketing-app .signed-out__card {
+  width: 100%;
+  max-width: 430px;
+  padding: 34px 34px 28px;
+  border: 1px solid var(--t-border);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  text-align: center;
+}
+
+.ticketing-app .signed-out__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 16px;
+  border: 1px solid var(--brand-200);
+  border-radius: var(--radius-xl);
+  background: var(--brand-50);
+  color: var(--brand-700);
+}
+
+.ticketing-app .signed-out__eyebrow {
+  color: var(--brand-700);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ticketing-app .signed-out__title {
+  margin-top: 5px;
+  color: var(--text);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.ticketing-app .signed-out__text {
+  max-width: 330px;
+  margin: 8px auto 0;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.ticketing-app .signed-out__button {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.ticketing-app .signed-out__notice {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 16px;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.ticketing-app .signed-out__footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 32px 22px;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+/* --------------------------------------------------------------------------
+   Error fallback
+   -------------------------------------------------------------------------- */
+
+.ticketing-app .error-fallback {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--bg);
+}
+
+.ticketing-app .error-fallback__card {
+  width: 100%;
+  max-width: 430px;
+  padding: 32px;
+  border: 1px solid var(--t-border);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  text-align: center;
+}
+
+.ticketing-app .error-fallback__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 15px;
+  border: 1px solid var(--rejected-border);
+  border-radius: var(--radius-xl);
+  background: var(--rejected-bg);
+  color: var(--rejected-text);
+}
+
+.ticketing-app .error-fallback__eyebrow {
+  color: var(--rejected-text);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ticketing-app .error-fallback__title {
+  margin-top: 5px;
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.ticketing-app .error-fallback__text {
+  margin-top: 7px;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.ticketing-app .error-fallback__card .btn {
+  margin-top: 18px;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1024px) {
+  .ticketing-app .preview-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .ticketing-app .preview-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ticketing-app .signed-out__header {
+    padding: 18px 22px;
+  }
+
+  .ticketing-app .signed-out__division {
+    display: none;
+  }
+
+  .ticketing-app .signed-out__footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 16px 22px 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ticketing-app .preview-metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ticketing-app .preview-filterbar {
+    flex-wrap: wrap;
+  }
+
+  .ticketing-app .preview-filterbar__clear {
+    margin-left: 43px;
+  }
+
+  .ticketing-app .preview-footnote {
+    flex-wrap: wrap;
+  }
+
+  .ticketing-app .preview-footnote .text-link {
+    margin-left: 43px;
+  }
+
+  .ticketing-app .signed-out__card {
+    padding: 28px 24px 24px;
+  }
+
+  .ticketing-app .notfound-card {
+    padding: 28px 22px 26px;
+  }
+
+  .ticketing-app .notfound-card__actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+}

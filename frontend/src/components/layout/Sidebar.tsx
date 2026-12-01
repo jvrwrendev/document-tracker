@@ -5,12 +5,12 @@ import { useAuth } from '@/features/authentication/hooks/useAuth';
 import { useUnreadNotifications } from '@/features/notifications/hooks/useUnreadNotifications';
 import { ROLE_LABELS } from '@/constants';
 import { Logo } from '@/components/ui/Logo';
-import { useSystem } from '@/ticketing/hooks/useSystem';
+import { useSystem } from '@/features/ticketing/hooks/useSystem';
 import {
   ticketingIconMap,
   ticketingNavigation,
   ticketingSections,
-} from '@/ticketing/layouts/navigation';
+} from '@/features/ticketing/layouts/navigation';
 import {
   Sidebar,
   SidebarContent,

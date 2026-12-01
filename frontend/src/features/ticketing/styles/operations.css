@@ -1,0 +1,1188 @@
+/* ==========================================================================
+   Phase 2 — Core Operations (Service Requests & Repair Management)
+   Inherits flat, border-driven enterprise tokens from tokens.css
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Additional semantic badges (Assigned & Awaiting Verification)
+   -------------------------------------------------------------------------- */
+
+.ticketing-app .status-badge.badge--assigned {
+  background: var(--brand-50);
+  border-color: var(--brand-200);
+  color: var(--brand-700);
+}
+
+.ticketing-app .status-badge.badge--verification {
+  background: #f5f3ff;
+  border-color: #ddd6fe;
+  color: #6d28d9;
+}
+
+.ticketing-app .stat-card--assigned .stat-card__icon {
+  background: var(--brand-50);
+  border-color: var(--brand-200);
+  color: var(--brand-700);
+}
+
+.ticketing-app .stat-card--verification .stat-card__icon {
+  background: #f5f3ff;
+  border-color: #ddd6fe;
+  color: #6d28d9;
+}
+
+.ticketing-app .stat-card.is-selected {
+  border-color: var(--brand-500);
+  background: var(--brand-50);
+}
+
+.ticketing-app .stat-card.is-selected .stat-card__label {
+  color: var(--brand-700);
+}
+
+/* --------------------------------------------------------------------------
+   Shared module page layout & toolbars
+   -------------------------------------------------------------------------- */
+
+.ticketing-app .ops-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ticketing-app .ops-page .page-header {
+  margin-bottom: 4px;
+}
+
+.ticketing-app .ops-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ticketing-app .ops-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--surface);
+}
+
+.ticketing-app .ops-toolbar__tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  margin: -14px -18px 0;
+  padding: 0 18px;
+  overflow-x: auto;
+}
+
+.ticketing-app .ops-toolbar__filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ticketing-app .ops-toolbar__search {
+  flex: 1 1 240px;
+  min-width: 210px;
+  max-width: 360px;
+}
+
+.ticketing-app .ops-toolbar__select .filter-select__control {
+  min-width: 148px;
+}
+
+.ticketing-app .ops-toolbar__select--wide .filter-select__control {
+  min-width: 178px;
+}
+
+.ticketing-app .ops-date-range {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ticketing-app .ops-date-input {
+  height: 34px;
+  padding: 0 9px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+  outline: none;
+  transition: border-color var(--fast) var(--ease), box-shadow var(--fast) var(--ease);
+}
+
+.ticketing-app .ops-date-input:focus {
+  border-color: var(--brand-500);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.ticketing-app .ops-date-range__sep {
+  color: var(--text-subtle);
+  font-size: 12px;
+}
+
+.ticketing-app .ops-active-filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 18px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--panel-soft);
+}
+
+.ticketing-app .ops-active-filters__chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ticketing-app .ops-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 6px 0 8px;
+  border: 1px solid var(--t-border);
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.ticketing-app .ops-chip button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--text-subtle);
+}
+
+.ticketing-app .ops-chip button:hover {
+  background: var(--panel);
+  color: var(--text);
+}
+
+.ticketing-app .ops-clear-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--brand-600);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 6px;
+  border-radius: var(--radius-xs);
+}
+
+.ticketing-app .ops-clear-btn:hover {
+  background: var(--brand-50);
+  color: var(--brand-700);
+}
+
+/* --------------------------------------------------------------------------
+   Table cell enhancements
+   -------------------------------------------------------------------------- */
+
+.ticketing-app .ops-ticket-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ticketing-app .ops-substage-hint {
+  margin-top: 3px;
+  color: var(--text-muted);
+  font-size: 10.5px;
+  line-height: 1.3;
+}
+
+.ticketing-app .ops-tech-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ticketing-app .ops-tech-cell__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ticketing-app .ops-tech-cell__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.ticketing-app .ops-tech-cell__meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.ticketing-app .ops-unassigned {
+  color: var(--text-subtle);
+  font-size: 12px;
+  font-style: italic;
+}
+
+.ticketing-app .ops-inline-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.ticketing-app .ops-equipment-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 3px;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.ticketing-app .ops-equipment-tag__pill {
+  padding: 1px 6px;
+  border: 1px solid var(--t-border);
+  border-radius: var(--radius-xs);
+  background: var(--panel-soft);
+  color: var(--text-secondary);
+  font-size: 10px;
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   Verification alert banner & repair pipeline helpers
+   -------------------------------------------------------------------------- */
+
+.ticketing-app .ops-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+  border: 1px solid #ddd6fe;
+  border-left: 3px solid #6d28d9;
+  border-radius: var(--radius-md);
+  background: #f5f3ff;
+}
+
+.ticketing-app .ops-banner__left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.ticketing-app .ops-banner__icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid #ddd6fe;
+  color: #6d28d9;
+}
+
+.ticketing-app .ops-banner__title {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.ticketing-app .ops-banner__text {
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+/* --------------------------------------------------------------------------
+   Technician roster strip on Repair Management
+   -------------------------------------------------------------------------- */
+
+.ticketing-app .tech-roster-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ticketing-app .tech-roster-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--t-border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  text-align: left;
+  transition: border-color var(--fast) var(--ease), background var(--fast) var(--ease);
+}
+
+.ticketing-app .tech-roster-card:hover {
+  border-color: var(--border-strong);
+  background: var(--panel-soft);
+}
+
+.ticketing-app .tech-roster-card.is-active {
+  border-color: var(--brand-500);
+  background: var(--brand-50);
+}
+
+.ticketing-app .tech-roster-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ticketing-app .tech-roster-card__person {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.ticketing-app .tech-roster-card__name {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ticketing-app .tech-roster-card__pos {
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.ticketing-app .tech-roster-card__bar-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ticketing-app .tech-roster-card__bar-labels {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ticketing-app .tech-roster-card__bar-labels strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.ticketing-app .tech-bar {
+  width: 100%;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--panel);
+  overflow: hidden;
+}
+
+.ticketing-app .tech-bar__fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--brand-600);
+  transition: width 200ms var(--ease);
+}
+
+.ticketing-app .tech-bar__fill.is-high {
+  background: var(--warning);
+}
+
+.ticketing-app .tech-bar__fill.is-full {
+  background: var(--danger);
+}
+
+.ticketing-app .tech-roster-card__stats {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ticketing-app .tech-roster-card__stats strong {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   Modals — Technician picker, Forms, Completion report & Verification
+   -------------------------------------------------------------------------- */
+
+.ticketing-app .form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 14px;
+}
+
+.ticketing-app .form-grid__full {
+  grid-column: 1 / -1;
+}
+
+.ticketing-app .form-section-title {
+  padding-top: 4px;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ticketing-app .form-section-title:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.ticketing-app .tech-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.ticketing-app .tech-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--t-border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  text-align: left;
+  transition: border-color var(--fast) var(--ease), background var(--fast) var(--ease);
+}
+
+.ticketing-app .tech-option:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  background: var(--panel-soft);
+}
+
+.ticketing-app .tech-option.is-selected {
+  border-color: var(--brand-600);
+  background: var(--brand-50);
+}
+
+.ticketing-app .tech-option:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ticketing-app .tech-option__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.ticketing-app .tech-option__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ticketing-app .tech-option__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ticketing-app .tech-option__current {
+  padding: 1px 6px;
+  border-radius: var(--radius-xs);
+  background: var(--panel);
+  color: var(--text-secondary);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.ticketing-app .tech-option__sub {
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+
+.ticketing-app .tech-option__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.ticketing-app .tech-option__tag {
+  padding: 1px 6px;
+  border: 1px solid var(--t-border);
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 10px;
+}
+
+.ticketing-app .tech-option__workload {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ticketing-app .tech-option__workload .tech-bar {
+  flex: 1;
+}
+
+.ticketing-app .tech-option__workload-text {
+  flex-shrink: 0;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Verification report review box */
+.ticketing-app .report-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 13px 14px;
+  border: 1px solid var(--t-border);
+  border-radius: var(--radius-md);
+  background: var(--panel-soft);
+}
+
+.ticketing-app .report-box__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--t-border);
+}
+
+.ticketing-app .report-box__title {
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ticketing-app .report-box__meta {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.ticketing-app .report-box__field-label {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.ticketing-app .report-box__field-value {
+  margin-top: 2px;
+  color: var(--text);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+/* Checklist */
+.ticketing-app .checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 11px 12px;
+  border: 1px solid var(--t-border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.ticketing-app .checklist__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.ticketing-app .checklist__item input {
+  margin-top: 2px;
+  accent-color: var(--brand-600);
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+/* Drawer workflow stepper for repairs */
+.ticketing-app .repair-stepper {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  padding: 10px 0 4px;
+}
+
+.ticketing-app .repair-step {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.ticketing-app .repair-step__bar {
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: var(--t-border);
+}
+
+.ticketing-app .repair-step.is-done .repair-step__bar {
+  background: var(--success);
+}
+
+.ticketing-app .repair-step.is-current .repair-step__bar {
+  background: var(--brand-600);
+}
+
+.ticketing-app .repair-step__label {
+  color: var(--text-subtle);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ticketing-app .repair-step.is-done .repair-step__label {
+  color: var(--approved-text);
+}
+
+.ticketing-app .repair-step.is-current .repair-step__label {
+  color: var(--brand-700);
+  font-weight: 600;
+}
+
+.ticketing-app .drawer-inline-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--t-border);
+  border-radius: var(--radius-md);
+  background: var(--panel-soft);
+}
+
+.ticketing-app .drawer-inline-form__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1200px) {
+  .ticketing-app .tech-roster-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .ticketing-app .ops-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ticketing-app .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ticketing-app .tech-roster-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ticketing-app .ops-toolbar__search {
+    max-width: none;
+    flex-basis: 100%;
+  }
+}
+
+
+/* ==========================================================================
+   Phases 3-5 — Specialized Ops, Resources, Reports, Notifications, Audits, Settings
+   ========================================================================== */
+
+.ticketing-app .ops-banner--danger {
+  border-color: var(--rejected-border);
+  border-left-color: var(--danger);
+  background: var(--rejected-bg);
+}
+
+.ticketing-app .ops-banner__icon--danger {
+  border-color: var(--rejected-border);
+  color: var(--danger);
+}
+
+/* Entity detail drawer lists & mini KPIs */
+.ticketing-app .mini-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ticketing-app .mini-kpi {
+  padding: 10px 12px;
+  border: 1px solid var(--t-border);
+  border-radius: var(--radius-md);
+  background: var(--panel-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ticketing-app .mini-kpi__label {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.ticketing-app .mini-kpi__value {
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ticketing-app .entity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ticketing-app .entity-list__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--t-border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  text-align: left;
+}
+
+.ticketing-app .entity-list__row--clickable {
+  transition: background var(--fast) var(--ease), border-color var(--fast) var(--ease);
+}
+
+.ticketing-app .entity-list__row--clickable:hover {
+  background: var(--panel-soft);
+  border-color: var(--border-strong);
+}
+
+.ticketing-app .entity-list__title {
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.ticketing-app .entity-list__meta {
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+/* Reports & Analytics */
+.ticketing-app .report-category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ticketing-app .report-cat-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--t-border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  text-align: left;
+  transition: border-color var(--fast) var(--ease), background var(--fast) var(--ease);
+}
+
+.ticketing-app .report-cat-btn:hover {
+  border-color: var(--border-strong);
+  background: var(--panel-soft);
+}
+
+.ticketing-app .report-cat-btn.is-active {
+  border-color: var(--brand-600);
+  background: var(--brand-50);
+}
+
+.ticketing-app .report-cat-btn__icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  color: var(--text-secondary);
+}
+
+.ticketing-app .report-cat-btn.is-active .report-cat-btn__icon {
+  background: var(--brand-600);
+  color: var(--white);
+}
+
+.ticketing-app .report-cat-btn__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ticketing-app .report-cat-btn__text strong {
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.ticketing-app .report-cat-btn__text span {
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.ticketing-app .report-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ticketing-app .report-bar-row {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) 48px;
+  align-items: center;
+  gap: 12px;
+}
+
+.ticketing-app .report-bar-row__label {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ticketing-app .report-bar-row__track {
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: var(--panel);
+  overflow: hidden;
+}
+
+.ticketing-app .report-bar-row__fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--brand-600);
+}
+
+.ticketing-app .report-bar-row__value {
+  text-align: right;
+  color: var(--text);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Notification center page */
+.ticketing-app .notif-center-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.ticketing-app .notif-center-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--surface);
+}
+
+.ticketing-app .notif-center-row:last-child {
+  border-bottom: 0;
+}
+
+.ticketing-app .notif-center-row.is-unread {
+  background: var(--brand-50);
+}
+
+.ticketing-app .notif-center-row__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.ticketing-app .notif-center-row__top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ticketing-app .notif-center-row__title {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ticketing-app .notif-center-row__text {
+  margin-top: 3px;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.ticketing-app .notif-center-row__time {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.ticketing-app .notif-center-row__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Audit logs diff pills */
+.ticketing-app .audit-diff {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  color: var(--text-subtle);
+  font-size: 11.5px;
+}
+
+.ticketing-app .audit-diff__prev {
+  padding: 2px 6px;
+  border: 1px solid var(--t-border);
+  border-radius: var(--radius-xs);
+  background: var(--panel-soft);
+  color: var(--text-muted);
+}
+
+.ticketing-app .audit-diff__next {
+  padding: 2px 6px;
+  border: 1px solid var(--brand-200);
+  border-radius: var(--radius-xs);
+  background: var(--brand-50);
+  color: var(--brand-700);
+  font-weight: 600;
+}
+
+/* System settings */
+.ticketing-app .settings-group {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ticketing-app .settings-group:first-child {
+  padding-top: 0;
+}
+
+.ticketing-app .settings-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.ticketing-app .settings-add-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 440px;
+  margin-top: 12px;
+}
+
+.ticketing-app .settings-add-row .field {
+  flex: 1;
+}
+
+.ticketing-app .settings-toggles {
+  display: flex;
+  flex-direction: column;
+}
+
+.ticketing-app .settings-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  cursor: pointer;
+}
+
+.ticketing-app .settings-toggle-row:last-child {
+  border-bottom: 0;
+}
+
+.ticketing-app .settings-toggle-row strong {
+  display: block;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ticketing-app .settings-toggle-row p {
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.ticketing-app .settings-toggle-row input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--brand-600);
+  flex-shrink: 0;
+}
+
+.ticketing-app .settings-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* Print layout for Reports & Analytics */
+.ticketing-app .print-letterhead {
+  display: none;
+}
+
+@media print {
+  .ticketing-app .sidebar,
+  .ticketing-app .header,
+  .ticketing-app .app-footer,
+  .ticketing-app .no-print {
+    display: none !important;
+  }
+
+  .ticketing-app .app-frame {
+    margin-left: 0 !important;
+  }
+
+  .ticketing-app .app-content {
+    padding: 0 !important;
+  }
+
+  .ticketing-app .print-letterhead {
+    display: block;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    border-bottom: 2px solid #0f172a;
+  }
+
+  .ticketing-app .print-letterhead__gov {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #475569;
+  }
+
+  .ticketing-app .print-letterhead__title {
+    margin-top: 2px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .ticketing-app .print-letterhead__sub {
+    margin-top: 2px;
+    font-size: 12px;
+    color: #475569;
+  }
+}
+
+@media (max-width: 1200px) {
+  .ticketing-app .report-category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .ticketing-app .report-category-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ticketing-app .report-bar-row {
+    grid-template-columns: 120px minmax(0, 1fr) 36px;
+  }
+
+  .ticketing-app .notif-center-row {
+    flex-direction: column;
+  }
+}
