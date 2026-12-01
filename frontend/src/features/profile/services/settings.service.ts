@@ -1,4 +1,6 @@
 import { apiFetch } from '@/lib/apiClient';
+import { USE_MOCK_DATA } from '@/mocks/config';
+import { mockFetch } from '@/mocks';
 import type {
   BackupRecord,
   NotificationPrefs,
@@ -49,6 +51,18 @@ export const settingsService = {
   restoreBackup(id: string, confirmation: string): Promise<{ ok: boolean }> {
     return request(`/settings/backups/${id}/restore`, { method: 'POST', body: JSON.stringify({ confirmation }) });
   },
+  async downloadBackup(id: string): Promise<Blob> {
+    if (USE_MOCK_DATA) {
+      const payload = await mockFetch<string>(`/settings/backups/${id}/download`);
+      return new Blob([payload], { type: 'application/json' });
+    }
+    const base = import.meta.env.VITE_API_URL || '/api/v2';
+    const token = localStorage.getItem('dms_token');
+    const res = await fetch(`${base}/settings/backups/${id}/download`, { credentials: 'include', headers: token ? { Authorization: `Bearer ${token}` } : {} });
+    if (!res.ok) throw new Error('Download failed');
+    return res.blob();
+  },
+
   getBackupDownloadUrl(id: string): string {
     const base = import.meta.env.VITE_API_URL || '/api/v2';
     return `${base}/settings/backups/${id}/download`;

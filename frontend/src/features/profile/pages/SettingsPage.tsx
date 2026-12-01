@@ -161,11 +161,7 @@ export function SettingsPage() {
 
   const handleDownloadBackup = async (backup: BackupRecord) => {
     try {
-      const token = localStorage.getItem('dms_token'); // fallback; api uses cookies usually
-      const base = import.meta.env.VITE_API_URL || '/api/v2';
-      const res = await fetch(`${base}/settings/backups/${backup.id}/download`, { credentials: 'include', headers: token ? { Authorization: `Bearer ${token}` } : {} });
-      if (!res.ok) throw new Error('Download failed');
-      const blob = await res.blob();
+      const blob = await settingsService.downloadBackup(backup.id);
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url; a.download = backup.filename; a.click();

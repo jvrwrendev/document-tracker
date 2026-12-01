@@ -1,5 +1,7 @@
 import { API_BASE_URL } from '@/lib/apiConfig';
 import { apiFetch, readCookie } from '@/lib/apiClient';
+import { USE_MOCK_DATA } from '@/mocks/config';
+import { mockAttachments } from '@/mocks';
 import type {
   DocumentCreateInput,
   DocumentDetail,
@@ -242,10 +244,12 @@ export const documentsService = {
 
 export const attachmentsService = {
   list(documentId: string): Promise<DocumentAttachment[]> {
+    if (USE_MOCK_DATA) return mockAttachments.list(documentId);
     return request<DocumentAttachment[]>(`/document-attachments/document/${documentId}`);
   },
 
   async upload(documentId: string, file: File): Promise<DocumentAttachment> {
+    if (USE_MOCK_DATA) return mockAttachments.upload(documentId, file);
     const formData = new FormData();
     formData.append('file', file);
     const headers = new Headers();
@@ -278,7 +282,15 @@ export const attachmentsService = {
   },
 
   downloadUrl(id: string): string {
+    if (USE_MOCK_DATA) return `#mock-attachment-${id}`;
     return `${API_BASE_URL}/document-attachments/${id}/download`;
+  },
+
+  async downloadBlob(id: string): Promise<Blob> {
+    if (USE_MOCK_DATA) return mockAttachments.getBlob(id);
+    const response = await fetch(`${API_BASE_URL}/document-attachments/${id}/download`, { credentials: 'include' });
+    if (!response.ok) throw new Error('Download failed');
+    return response.blob();
   },
 
 
@@ -286,6 +298,10 @@ export const attachmentsService = {
 
 
   async head(id: string): Promise<{ available: boolean; status: number }> {
+    if (USE_MOCK_DATA) {
+      const available = await mockAttachments.exists(id);
+      return { available, status: available ? 200 : 404 };
+    }
     const response = await fetch(`${API_BASE_URL}/document-attachments/${id}/download?inline=1`, {
       method: 'HEAD',
       credentials: 'include',

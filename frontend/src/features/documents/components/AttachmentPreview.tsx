@@ -41,31 +41,15 @@ export function AttachmentPreview({ attachmentId }: { attachmentId: string }) {
   const docxContainerRef = useRef<HTMLDivElement | null>(null);
   const blobRef = useRef<Blob | null>(null);
 
-  const fileUrl = `${attachmentsService.downloadUrl(attachmentId)}?inline=1`;
-
   useEffect(() => {
     let revoked = false;
     let objectUrl: string | null = null;
 
     async function load() {
       try {
-        const doFetch = () => fetch(fileUrl, { credentials: 'include' });
-
-        let response = await doFetch();
-        if (response.status === 401) {
-          await fetch(`${API_BASE_URL}/auth/refresh`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            credentials: 'include',
-          });
-          response = await doFetch();
-        }
-        if (!response.ok) {
-          throw new Error(`Failed to load file (${response.status}).`);
-        }
-        const contentType = response.headers.get('Content-Type') ?? '';
-        const name = fileNameFromContentDisposition(response.headers.get('Content-Disposition'));
-        const blob = await response.blob();
+        const blob = await attachmentsService.downloadBlob(attachmentId);
+        const contentType = blob.type || '';
+        const name = null;
         objectUrl = URL.createObjectURL(blob);
         blobRef.current = blob;
         if (!revoked) {
@@ -83,7 +67,7 @@ export function AttachmentPreview({ attachmentId }: { attachmentId: string }) {
       revoked = true;
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
-  }, [fileUrl]);
+  }, [attachmentId]);
 
   useEffect(() => {
     if (kind !== 'docx' || !blobRef.current || !docxContainerRef.current) return;

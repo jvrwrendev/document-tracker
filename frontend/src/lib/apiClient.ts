@@ -1,4 +1,6 @@
 import { API_BASE_URL } from '@/lib/apiConfig';
+import { USE_MOCK_DATA } from '@/mocks/config';
+import { mockFetch } from '@/mocks';
 
 export interface ApiErrorCtor {
   new (status: number, message: string, details?: unknown): Error;
@@ -83,6 +85,9 @@ export async function apiFetch<T>(
   init: RequestInit = {},
   options: ApiFetchOptions = {},
 ): Promise<T> {
+  if (USE_MOCK_DATA) {
+    return mockFetch<T>(path, init, options);
+  }
   const ErrorClass = options.ErrorClass ?? ApiError;
   const source = options.source;
 
