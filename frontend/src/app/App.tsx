@@ -4,7 +4,6 @@ import { ToastProvider } from '@/hooks/useToast';
 import { ConfirmDialogProvider } from '@/components/ui/ConfirmDialog';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { ProtectedRoute } from '@/components/layout/ProtectedRoute';
-import { TicketingSystemProvider } from '@/features/ticketing/hooks/useSystem';
 
 import { LoginPage } from '@/features/authentication/pages/LoginPage';
 import { VerifyEmailPage } from '@/features/authentication/pages/VerifyEmailPage';
@@ -30,7 +29,6 @@ import { AuditLogsPage } from '@/features/system-admin/audit-logs/pages/AuditLog
 import { SettingsPage } from '@/features/profile/pages/SettingsPage';
 import { NotificationsPage } from '@/features/notifications/pages/NotificationsPage';
 import { RECIPIENT_TRACKING_ROLES } from '@/constants';
-import { TicketingApp } from '@/features/ticketing/TicketingApp';
 
 export function App() {
   return (
@@ -40,11 +38,10 @@ future={{
         v7_startTransition: true,
       }}
     >
-      <TicketingSystemProvider>
-        <AuthProvider>
-          <ToastProvider>
-            <ConfirmDialogProvider>
-              <Routes>
+      <AuthProvider>
+        <ToastProvider>
+          <ConfirmDialogProvider>
+            <Routes>
               <Route path="/login" element={<LoginPage />} />
               <Route path="/verify-email" element={<VerifyEmailPage />} />
 
@@ -165,21 +162,13 @@ future={{
                 />
                 <Route path="/notifications" element={<NotificationsPage />} />
                 <Route path="/settings" element={<SettingsPage />} />
-
-                <Route
-                  path="/ticketing/*"
-                  element={<ProtectedRoute><TicketingApp /></ProtectedRoute>}
-                />
               </Route>
 
               <Route path="*" element={<Navigate to="/dashboard" replace />} />
-              </Routes>
-            </ConfirmDialogProvider>
-          </ToastProvider>
-        </AuthProvider>
-      </TicketingSystemProvider>
+            </Routes>
+          </ConfirmDialogProvider>
+        </ToastProvider>
+      </AuthProvider>
     </BrowserRouter>
   );
 }
-
-
