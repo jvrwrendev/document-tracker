@@ -55,8 +55,8 @@ export function CompletionReportModal({
       technicianFeedback,
     })
     pushToast({
-      title: 'Completion report submitted',
-      description: `${request.ticketNumber} moved to Awaiting Verification for administrative review.`,
+      title: 'Report submitted',
+      description: `${request.ticketNumber} is awaiting review.`,
       variant: 'success',
     })
     onClose()
@@ -66,8 +66,8 @@ export function CompletionReportModal({
     <Modal
       open={open}
       onClose={onClose}
-      title="Record technician completion report"
-      description="Enter the ICT personnel-only section from the completed hardware repair servicing."
+      title="Completion Report"
+      description="Record diagnosis, actions taken, and parts replaced."
       size="lg"
       icon={
         <span className="confirm-icon confirm-icon--default" aria-hidden="true">
@@ -79,7 +79,7 @@ export function CompletionReportModal({
           <Button variant="secondary" onClick={onClose}>
             Cancel
           </Button>
-          <Button onClick={handleSubmit}>Submit for verification</Button>
+          <Button onClick={handleSubmit}>Submit Report</Button>
         </>
       }
     >
@@ -104,10 +104,9 @@ export function CompletionReportModal({
         </div>
       </div>
 
-      <Callout tone="info" title="Administrative verification required before closure">
-        Submitting this completion report transitions the repair to{' '}
-        <strong>Awaiting Verification</strong>. The repair will only be marked Completed after an
-        ITSD administrator verifies the report.
+      <Callout tone="info" title="Review required before closure">
+        Submitting moves this repair to <strong>Awaiting Review</strong> until verified by an
+        administrator.
       </Callout>
 
       <TextareaField

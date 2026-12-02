@@ -98,7 +98,7 @@ export function OfficesPage() {
   const columns: DataTableColumn<OfficeRow>[] = [
     {
       key: 'office',
-      header: 'Office & code',
+      header: 'Office',
       sortValue: (row) => row.office.name,
       render: ({ office }) => (
         <div className="request-cell">
@@ -112,7 +112,7 @@ export function OfficesPage() {
     },
     {
       key: 'representative',
-      header: 'Representative & contact',
+      header: 'Representative',
       sortValue: (row) => row.office.representative,
       width: '24%',
       render: ({ office }) => (
@@ -166,7 +166,7 @@ export function OfficesPage() {
       render: ({ office }) => (
         <div className="table__actions" onClick={(e) => e.stopPropagation()}>
           <Dropdown
-            width={190}
+            width={168}
             menuLabel={`Actions for ${office.code}`}
             trigger={(props) => (
               <button type="button" className="row-action" aria-label={`Actions for ${office.code}`} {...props}>
@@ -175,7 +175,7 @@ export function OfficesPage() {
             )}
           >
             <DropdownItem icon={Eye} onClick={() => setSelectedCode(office.code)}>
-              View office &amp; requests
+              View details
             </DropdownItem>
             <DropdownItem
               icon={Pencil}
@@ -184,7 +184,7 @@ export function OfficesPage() {
                 setFormOpen(true)
               }}
             >
-              Edit office details
+              Edit
             </DropdownItem>
             <DropdownDivider />
             <DropdownItem
@@ -192,7 +192,7 @@ export function OfficesPage() {
               danger={office.active}
               onClick={() => setToggleTarget(office)}
             >
-              {office.active ? 'Deactivate office' : 'Activate office'}
+              {office.active ? 'Deactivate' : 'Activate'}
             </DropdownItem>
           </Dropdown>
         </div>
@@ -205,9 +205,8 @@ export function OfficesPage() {
   return (
     <div className="ops-page">
       <PageHeader
-        eyebrow="Resources"
-        title="Office Management"
-        description="Maintain the official directory of City Government of Valencia offices, designated representatives, contact records, and service request volume."
+        title="Offices"
+        description="Manage City Government offices, representatives, and request volume."
         actions={
           <Button
             icon={Plus}
@@ -216,7 +215,7 @@ export function OfficesPage() {
               setFormOpen(true)
             }}
           >
-            Register office
+            Add Office
           </Button>
         }
       />
@@ -224,43 +223,43 @@ export function OfficesPage() {
       <section className="stats-grid" aria-label="Office metrics">
         <div className="stat-card stat-card--total">
           <div className="stat-card__head">
-            <span className="stat-card__label">Registered offices</span>
-            <span className="stat-card__icon"><Building2 size={17} /></span>
+            <span className="stat-card__label">Total Offices</span>
+            <span className="stat-card__icon"><Building2 size={16} /></span>
           </div>
           <p className="stat-card__value">{state.offices.length}</p>
-          <p className="stat-card__meta">City Government offices</p>
+          <p className="stat-card__meta">Registered</p>
         </div>
         <div className="stat-card stat-card--approved">
           <div className="stat-card__head">
-            <span className="stat-card__label">Active offices</span>
-            <span className="stat-card__icon"><CheckCircle2 size={17} /></span>
+            <span className="stat-card__label">Active</span>
+            <span className="stat-card__icon"><CheckCircle2 size={16} /></span>
           </div>
           <p className="stat-card__value">{state.offices.filter((o) => o.active).length}</p>
-          <p className="stat-card__meta">Eligible to lodge requests</p>
+          <p className="stat-card__meta">Can submit requests</p>
         </div>
         <div className="stat-card stat-card--pending">
           <div className="stat-card__head">
-            <span className="stat-card__label">Offices with pending</span>
-            <span className="stat-card__icon"><Clock3 size={17} /></span>
+            <span className="stat-card__label">With Pending</span>
+            <span className="stat-card__icon"><Clock3 size={16} /></span>
           </div>
           <p className="stat-card__value">{rows.filter((r) => r.pending > 0).length}</p>
-          <p className="stat-card__meta">Awaiting ITSD review</p>
+          <p className="stat-card__meta">Awaiting review</p>
         </div>
         <div className="stat-card stat-card--progress">
           <div className="stat-card__head">
-            <span className="stat-card__label">Total office requests</span>
-            <span className="stat-card__icon"><Inbox size={17} /></span>
+            <span className="stat-card__label">Total Requests</span>
+            <span className="stat-card__icon"><Inbox size={16} /></span>
           </div>
           <p className="stat-card__value">{state.requests.length}</p>
-          <p className="stat-card__meta">Across all divisions</p>
+          <p className="stat-card__meta">All offices</p>
         </div>
       </section>
 
       <Card>
         <CardHeader
-          title="Government office directory"
-          subtitle="Click any office to inspect its contact details and complete service request history."
-          icon={<Building2 size={17} />}
+          title="Office Directory"
+          subtitle="Select an office to view contact details and requests."
+          icon={<Building2 size={16} />}
           count={filtered.length}
         />
 
@@ -269,7 +268,7 @@ export function OfficesPage() {
             <SearchInput
               value={search}
               onChange={setSearch}
-              placeholder="Search office name, code, representative, email…"
+              placeholder="Search office, code, representative…"
               compact
               aria-label="Search offices"
               className="ops-toolbar__search"
@@ -277,9 +276,9 @@ export function OfficesPage() {
             <FilterSelect
               value={statusFilter}
               options={[
-                { value: 'all', label: 'All statuses' },
-                { value: 'active', label: 'Active only' },
-                { value: 'inactive', label: 'Inactive only' },
+                { value: 'all', label: 'All Statuses' },
+                { value: 'active', label: 'Active' },
+                { value: 'inactive', label: 'Inactive' },
               ]}
               onChange={setStatusFilter}
               ariaLabel="Filter offices by status"
@@ -309,10 +308,10 @@ export function OfficesPage() {
             pageSize={10}
             onRowClick={(row) => setSelectedCode(row.office.code)}
             initialSort={{ key: 'total', direction: 'desc' }}
-            emptyTitle="No offices match your filters"
-            emptyDescription="Adjust filters or register a new government office."
+            emptyTitle="No matching offices"
+            emptyDescription="Adjust filters or add an office."
             paginationLabel="offices"
-            rowsLabel="Government offices table"
+            rowsLabel="Office directory"
           />
         </CardBody>
       </Card>
@@ -339,11 +338,11 @@ export function OfficesPage() {
         open={Boolean(toggleTarget)}
         onClose={() => setToggleTarget(null)}
         onConfirm={handleConfirmToggle}
-        title={toggleTarget?.active ? 'Deactivate office record?' : 'Activate office record?'}
+        title={toggleTarget?.active ? 'Deactivate office?' : 'Activate office?'}
         description={
           toggleTarget?.active
             ? `${toggleTarget.name} will be marked inactive for new requests.`
-            : `${toggleTarget?.name} will be reactivated in the ITSD office directory.`
+            : `${toggleTarget?.name} will be reactivated.`
         }
         confirmLabel={toggleTarget?.active ? 'Deactivate' : 'Activate'}
         tone={toggleTarget?.active ? 'danger' : 'success'}

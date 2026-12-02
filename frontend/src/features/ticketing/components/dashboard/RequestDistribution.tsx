@@ -35,8 +35,8 @@ export function RequestDistribution({
   return (
     <Card className="distribution-card">
       <CardHeader
-        title="Request distribution"
-        subtitle={`Service type mix · ${rangeDescription}`}
+        title="Request Mix"
+        subtitle={`By service type · ${rangeDescription}`}
       />
       {loading ? (
         <div className="distribution-loading" aria-busy="true">
@@ -51,8 +51,8 @@ export function RequestDistribution({
         <div className="distribution-empty">
           <EmptyState
             icon={Inbox}
-            title="No requests in this period"
-            description="Adjust the dashboard filters to view the service type distribution."
+            title="No requests"
+            description="Adjust filters to view breakdown."
             compact
           />
         </div>
@@ -158,7 +158,7 @@ export function RequestDistribution({
       )}
       <p className="chart-hint">
         <MousePointerClick size={13} aria-hidden="true" />
-        Select a service type to filter the dashboard
+        Click a service type to filter
       </p>
     </Card>
   )

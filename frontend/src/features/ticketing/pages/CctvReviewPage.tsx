@@ -29,7 +29,11 @@ import { getTechnician } from '../data/mockData'
 import { CCTV_STATUSES, type CctvStatus, type ServiceRequest } from '../data/types'
 import { cx } from '../lib/cx'
 import { Avatar } from '../components/ui/Avatar'
-import { CctvStatusBadge, PriorityBadge } from '../components/ui/Badge'
+import {
+  CCTV_STATUS_LABELS,
+  CctvStatusBadge,
+  PriorityBadge,
+} from '../components/ui/Badge'
 import { Button } from '../components/ui/Button'
 import { Callout } from '../components/ui/Callout'
 import { Card, CardBody, CardHeader } from '../components/ui/Card'
@@ -141,8 +145,8 @@ export function CctvReviewPage() {
     if (next && allCctv[0]) {
       logCctvPrivacyAccess(allCctv[0].id)
       pushToast({
-        title: 'Restricted CCTV details revealed',
-        description: 'Authorized access to sensitive camera & incident fields was logged in the audit trail.',
+        title: 'Sensitive details shown',
+        description: 'Access recorded in Audit Logs.',
         variant: 'info',
       })
     }
@@ -151,8 +155,8 @@ export function CctvReviewPage() {
   function handleStartReview(request: ServiceRequest) {
     startCctvReview(request.id)
     pushToast({
-      title: 'CCTV review session opened',
-      description: `${request.ticketNumber} is now In Review. Collect client acknowledgment once finished.`,
+      title: 'Review started',
+      description: `${request.ticketNumber} is now in review.`,
       variant: 'success',
     })
   }
@@ -163,8 +167,8 @@ export function CctvReviewPage() {
     window.setTimeout(() => {
       setRefreshing(false)
       pushToast({
-        title: 'CCTV review records refreshed',
-        description: `${allCctv.length} CCTV review requests synchronized.`,
+        title: 'CCTV requests updated',
+        description: `${allCctv.length} requests loaded.`,
         variant: 'success',
       })
     }, 550)
@@ -173,7 +177,7 @@ export function CctvReviewPage() {
   async function copyTicket(ticketNumber: string) {
     try {
       await navigator.clipboard.writeText(ticketNumber)
-      pushToast({ title: 'Ticket number copied', description: `${ticketNumber} copied.`, variant: 'success' })
+      pushToast({ title: 'Copied', description: `${ticketNumber} copied.`, variant: 'success' })
     } catch {
       pushToast({ title: 'Unable to copy', description: 'Copy directly from table.', variant: 'error' })
     }
@@ -181,7 +185,7 @@ export function CctvReviewPage() {
 
   const officeOptions = useMemo(
     () => [
-      { value: 'All', label: 'All offices' },
+      { value: 'All', label: 'All Offices' },
       ...state.offices.map((o) => ({ value: o.code, label: `${o.code} · ${o.shortName}` })),
     ],
     [state.offices],
@@ -195,18 +199,18 @@ export function CctvReviewPage() {
     tone: string
     icon: typeof Clock3
   }[] = [
-    { stage: 'Pending Review', label: 'Pending review', value: stageCounts['Pending Review'], meta: 'Awaiting clearance', tone: 'pending', icon: Clock3 },
+    { stage: 'Pending Review', label: 'Pending', value: stageCounts['Pending Review'], meta: 'Awaiting approval', tone: 'pending', icon: Clock3 },
     { stage: 'Approved', label: 'Approved', value: stageCounts.Approved, meta: 'Ready to schedule', tone: 'approved', icon: ThumbsUp },
-    { stage: 'Scheduled', label: 'Scheduled', value: stageCounts.Scheduled, meta: 'Custodian assigned', tone: 'assigned', icon: CalendarClock },
-    { stage: 'In Review', label: 'In review', value: stageCounts['In Review'], meta: 'Active viewing', tone: 'progress', icon: Video },
-    { stage: 'Completed', label: 'Acknowledged', value: stageCounts.Completed, meta: 'Verified & closed', tone: 'completed', icon: ShieldCheck },
-    { stage: 'Rejected', label: 'Rejected', value: stageCounts.Rejected, meta: 'Denied requests', tone: 'rejected', icon: XCircle },
+    { stage: 'Scheduled', label: 'Scheduled', value: stageCounts.Scheduled, meta: 'Custodian set', tone: 'assigned', icon: CalendarClock },
+    { stage: 'In Review', label: 'In Review', value: stageCounts['In Review'], meta: 'Active session', tone: 'progress', icon: Video },
+    { stage: 'Completed', label: 'Completed', value: stageCounts.Completed, meta: 'Acknowledged', tone: 'completed', icon: ShieldCheck },
+    { stage: 'Rejected', label: 'Rejected', value: stageCounts.Rejected, meta: 'Declined', tone: 'rejected', icon: XCircle },
   ]
 
   const columns: DataTableColumn<ServiceRequest>[] = [
     {
       key: 'ticket',
-      header: 'Ticket & incident',
+      header: 'Ticket',
       sortValue: (req) => req.ticketNumber,
       render: (req) => (
         <div className="request-cell">
@@ -215,14 +219,14 @@ export function CctvReviewPage() {
             <span className="ops-ticket-meta">{req.ibrNumber}</span>
           </div>
           <p className="request-cell__summary">
-            {revealSensitive ? req.summary : 'Restricted CCTV review incident (click Reveal to view)'}
+            {revealSensitive ? req.summary : 'Restricted incident (select Show Details)'}
           </p>
           <div className="ops-equipment-tag">
             <Lock size={11} />
             <span>
               {revealSensitive
                 ? `${req.cameraId ?? 'CAM-TBD'} · ${req.cctvLocation ?? 'Location pending'}`
-                : `${req.cameraId ? 'Camera masked' : 'Pending camera'} · Authorized view only`}
+                : `${req.cameraId ? 'Camera masked' : 'Pending camera'} · Authorized only`}
             </span>
           </div>
         </div>
@@ -230,7 +234,7 @@ export function CctvReviewPage() {
     },
     {
       key: 'requester',
-      header: 'Requester & office',
+      header: 'Requester',
       sortValue: (req) => req.requesterName,
       width: '19%',
       render: (req) => (
@@ -242,7 +246,7 @@ export function CctvReviewPage() {
     },
     {
       key: 'schedule',
-      header: 'Schedule & custodian',
+      header: 'Schedule',
       sortValue: (req) => (req.scheduledAt ? new Date(req.scheduledAt).getTime() : 0),
       width: '185px',
       render: (req) => {
@@ -262,7 +266,7 @@ export function CctvReviewPage() {
                 <span className="stacked-cell__secondary">{custodian.name}</span>
               </div>
             ) : (
-              <span className="ops-unassigned">No custodian assigned</span>
+              <span className="ops-unassigned">Unassigned</span>
             )}
           </div>
         )
@@ -276,7 +280,7 @@ export function CctvReviewPage() {
     },
     {
       key: 'status',
-      header: 'CCTV status',
+      header: 'Status',
       sortValue: (req) => CCTV_STATUSES.indexOf(getEffectiveCctvStatus(req)),
       width: '146px',
       render: (req) => (
@@ -363,7 +367,7 @@ export function CctvReviewPage() {
               )}
             >
               <DropdownItem icon={Eye} onClick={() => openRequest(req.id)}>
-                View CCTV details
+                View details
               </DropdownItem>
               {stage === 'Pending Review' ? (
                 <>
@@ -372,14 +376,14 @@ export function CctvReviewPage() {
                     icon={CheckCircle2}
                     onClick={() => setModal({ kind: 'approve', requestId: req.id })}
                   >
-                    Approve request
+                    Approve
                   </DropdownItem>
                   <DropdownItem
                     icon={XCircle}
                     danger
                     onClick={() => setModal({ kind: 'reject', requestId: req.id })}
                   >
-                    Reject request
+                    Reject
                   </DropdownItem>
                 </>
               ) : null}
@@ -390,13 +394,13 @@ export function CctvReviewPage() {
                     icon={CalendarClock}
                     onClick={() => setModal({ kind: 'schedule', requestId: req.id })}
                   >
-                    {req.scheduledAt ? 'Reschedule / reassign' : 'Schedule review'}
+                    {req.scheduledAt ? 'Reschedule' : 'Schedule'}
                   </DropdownItem>
                 </>
               ) : null}
               {stage === 'Scheduled' ? (
                 <DropdownItem icon={Play} onClick={() => handleStartReview(req)}>
-                  Start review session
+                  Start review
                 </DropdownItem>
               ) : null}
               {stage === 'Scheduled' || stage === 'In Review' || stage === 'Awaiting Verification' ? (
@@ -404,7 +408,7 @@ export function CctvReviewPage() {
                   icon={ShieldCheck}
                   onClick={() => setModal({ kind: 'acknowledge', requestId: req.id })}
                 >
-                  Record &amp; verify acknowledgment
+                  Verify acknowledgment
                 </DropdownItem>
               ) : null}
               <DropdownDivider />
@@ -412,10 +416,10 @@ export function CctvReviewPage() {
                 icon={MessageSquarePlus}
                 onClick={() => setModal({ kind: 'remark', requestId: req.id })}
               >
-                Add admin remark
+                Add remark
               </DropdownItem>
               <DropdownItem icon={Copy} onClick={() => void copyTicket(req.ticketNumber)}>
-                Copy ticket number
+                Copy ticket #
               </DropdownItem>
               {!isClosed && stage !== 'Pending Review' ? (
                 <>
@@ -439,13 +443,12 @@ export function CctvReviewPage() {
   return (
     <div className="ops-page">
       <PageHeader
-        eyebrow="Operations"
-        title="CCTV Review Management"
-        description="Coordinate supervised CCTV footage reviews, schedule authorized ITSD custodians, and verify signed client acknowledgments under strict privacy controls."
+        title="CCTV Review"
+        description="Schedule supervised CCTV reviews and verify client acknowledgments."
         meta={
           <span className="page-meta">
             <span className="live-indicator" aria-hidden="true" />
-            {allCctv.length} CCTV requests · {stageCounts.Scheduled + stageCounts['In Review']}{' '}
+            {allCctv.length} requests · {stageCounts.Scheduled + stageCounts['In Review']}{' '}
             scheduled or active · Updated {formatTime(NOW)}
           </span>
         }
@@ -456,10 +459,10 @@ export function CctvReviewPage() {
               icon={revealSensitive ? EyeOff : Eye}
               onClick={handleTogglePrivacy}
             >
-              {revealSensitive ? 'Mask sensitive details' : 'Reveal sensitive details'}
+              {revealSensitive ? 'Hide Details' : 'Show Details'}
             </Button>
             <Button icon={Plus} onClick={() => setCreateOpen(true)}>
-              Log CCTV request
+              New Request
             </Button>
             <IconButton
               icon={RefreshCw}
@@ -473,11 +476,8 @@ export function CctvReviewPage() {
         }
       />
 
-      <Callout tone="privacy" title="Privacy-controlled CCTV module">
-        Access to camera identifiers, incident summaries, and review logs is restricted to
-        authorized ITSD administrators. Footage export and public sharing are intentionally
-        unavailable. Every review schedule change and acknowledgment verification is permanently
-        logged.
+      <Callout tone="privacy" title="Privacy Notice">
+        Restricted to authorized ITSD staff. Footage export is disabled and all access is logged.
       </Callout>
 
       <section className="stats-grid" aria-label="CCTV workflow stages">
@@ -497,7 +497,7 @@ export function CctvReviewPage() {
               <div className="stat-card__head">
                 <span className="stat-card__label">{card.label}</span>
                 <span className="stat-card__icon" aria-hidden="true">
-                  <Icon size={17} strokeWidth={1.9} />
+                  <Icon size={16} strokeWidth={1.8} />
                 </span>
               </div>
               <p className="stat-card__value">{card.value}</p>
@@ -509,9 +509,9 @@ export function CctvReviewPage() {
 
       <Card>
         <CardHeader
-          title="CCTV review queue"
-          subtitle="Reviews require an assigned ITSD custodian and a verified client acknowledgment before closure."
-          icon={<Video size={17} />}
+          title="CCTV Requests"
+          subtitle="Requires an assigned custodian and client acknowledgment to close."
+          icon={<Video size={16} />}
           count={visibleCctv.length}
         />
 
@@ -519,12 +519,12 @@ export function CctvReviewPage() {
           <div className="ops-toolbar__tabs">
             <Tabs
               items={[
-                { id: 'all', label: 'All CCTV', count: allCctv.length },
-                { id: 'pending', label: 'Pending / Approved', count: stageCounts['Pending Review'] + stageCounts.Approved },
+                { id: 'all', label: 'All', count: allCctv.length },
+                { id: 'pending', label: 'Pending', count: stageCounts['Pending Review'] + stageCounts.Approved },
                 { id: 'scheduled', label: 'Scheduled', count: stageCounts.Scheduled },
-                { id: 'active', label: 'In review', count: stageCounts['In Review'] + stageCounts['Awaiting Verification'] },
+                { id: 'active', label: 'In Review', count: stageCounts['In Review'] + stageCounts['Awaiting Verification'] },
                 { id: 'completed', label: 'Completed', count: stageCounts.Completed },
-                { id: 'closed', label: 'Rejected / Cancelled', count: stageCounts.Rejected + stageCounts.Cancelled },
+                { id: 'closed', label: 'Closed', count: stageCounts.Rejected + stageCounts.Cancelled },
               ]}
               activeId={tab}
               onChange={(id) => {
@@ -539,7 +539,7 @@ export function CctvReviewPage() {
             <SearchInput
               value={search}
               onChange={setSearch}
-              placeholder="Search ticket #, requester, camera ID, location…"
+              placeholder="Search ticket, requester, camera, location…"
               compact
               aria-label="Search CCTV requests"
               className="ops-toolbar__search"
@@ -547,8 +547,8 @@ export function CctvReviewPage() {
             <FilterSelect
               value={stageFilter}
               options={[
-                { value: 'All', label: 'All CCTV statuses' },
-                ...CCTV_STATUSES.map((s) => ({ value: s, label: s })),
+                { value: 'All', label: 'All Statuses' },
+                ...CCTV_STATUSES.map((s) => ({ value: s, label: CCTV_STATUS_LABELS[s] })),
               ]}
               onChange={setStageFilter}
               ariaLabel="Filter by CCTV status"
@@ -573,7 +573,7 @@ export function CctvReviewPage() {
             <div className="ops-active-filters__chips">
               {stageFilter !== 'All' ? (
                 <span className="ops-chip">
-                  Status: {stageFilter}
+                  Status: {CCTV_STATUS_LABELS[stageFilter]}
                   <button type="button" onClick={() => setStageFilter('All')} aria-label="Remove status filter">
                     <X size={12} />
                   </button>
@@ -597,7 +597,7 @@ export function CctvReviewPage() {
               ) : null}
             </div>
             <button type="button" className="ops-clear-btn" onClick={resetFilters}>
-              Clear all filters
+              Clear filters
             </button>
           </div>
         ) : null}
@@ -611,8 +611,8 @@ export function CctvReviewPage() {
             loading={refreshing}
             onRowClick={(req) => openRequest(req.id)}
             initialSort={{ key: 'submitted', direction: 'desc' }}
-            emptyTitle="No CCTV review requests match your filters"
-            emptyDescription="Adjust filters or log a new CCTV review request."
+            emptyTitle="No matching CCTV requests"
+            emptyDescription="Adjust filters or create a new request."
             emptyAction={
               hasFilters ? (
                 <Button variant="secondary" size="sm" onClick={resetFilters}>
@@ -621,7 +621,7 @@ export function CctvReviewPage() {
               ) : undefined
             }
             paginationLabel="CCTV requests"
-            rowsLabel="CCTV review queue"
+            rowsLabel="CCTV requests"
           />
         </CardBody>
       </Card>

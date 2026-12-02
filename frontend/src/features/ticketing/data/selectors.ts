@@ -20,7 +20,7 @@ export const RANGE_OPTIONS: { value: RangeKey; label: string }[] = [
 ]
 
 export const TYPE_FILTER_OPTIONS: { value: TypeFilter; label: string }[] = [
-  { value: 'All', label: 'All service types' },
+  { value: 'All', label: 'All Types' },
   { value: 'Hardware Repair', label: 'Hardware Repair' },
   { value: 'CCTV Review', label: 'CCTV Review' },
   { value: 'Equipment Borrowing', label: 'Equipment Borrowing' },

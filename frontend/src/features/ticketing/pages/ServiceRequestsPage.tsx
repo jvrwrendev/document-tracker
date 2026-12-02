@@ -38,7 +38,12 @@ import {
 } from '../data/types'
 import { cx } from '../lib/cx'
 import { Avatar } from '../components/ui/Avatar'
-import { PriorityBadge, StatusBadge, TypeBadge } from '../components/ui/Badge'
+import {
+  PriorityBadge,
+  REPAIR_STATUS_LABELS,
+  StatusBadge,
+  TypeBadge,
+} from '../components/ui/Badge'
 import { Button } from '../components/ui/Button'
 import { Card, CardBody, CardHeader } from '../components/ui/Card'
 import { DataTable, type DataTableColumn } from '../components/ui/DataTable'
@@ -64,7 +69,7 @@ type RowModalState =
   | null
 
 const DATE_OPTIONS: { value: DateFilterKey; label: string }[] = [
-  { value: 'all', label: 'All dates' },
+  { value: 'all', label: 'All Dates' },
   { value: '7d', label: 'Last 7 days' },
   { value: '30d', label: 'Last 30 days' },
   { value: '90d', label: 'Last 90 days' },
@@ -223,8 +228,8 @@ export function ServiceRequestsPage() {
     window.setTimeout(() => {
       setRefreshing(false)
       pushToast({
-        title: 'Service requests synchronized',
-        description: `${state.requests.length} requests are up to date.`,
+        title: 'Requests updated',
+        description: `${state.requests.length} requests loaded.`,
         variant: 'success',
       })
     }, 550)
@@ -234,7 +239,7 @@ export function ServiceRequestsPage() {
     try {
       await navigator.clipboard.writeText(ticketNumber)
       pushToast({
-        title: 'Ticket number copied',
+        title: 'Copied',
         description: `${ticketNumber} copied to clipboard.`,
         variant: 'success',
       })
@@ -257,17 +262,17 @@ export function ServiceRequestsPage() {
   }[] = [
     {
       key: 'All',
-      label: 'Total requests',
+      label: 'Total',
       value: baseFiltered.length,
-      meta: 'Matching current view',
+      meta: 'All in view',
       icon: Inbox,
       tone: 'total',
     },
     {
       key: 'Pending',
-      label: 'Pending review',
+      label: 'Pending',
       value: countsByStatus.Pending,
-      meta: 'Awaiting admin decision',
+      meta: 'Awaiting review',
       icon: Clock3,
       tone: 'pending',
     },
@@ -275,15 +280,15 @@ export function ServiceRequestsPage() {
       key: 'Approved',
       label: 'Approved',
       value: countsByStatus.Approved,
-      meta: 'Cleared for dispatch',
+      meta: 'Ready for action',
       icon: ThumbsUp,
       tone: 'approved',
     },
     {
       key: 'In Progress',
-      label: 'In progress',
+      label: 'In Progress',
       value: countsByStatus['In Progress'],
-      meta: 'Active servicing / review',
+      meta: 'Active work',
       icon: Wrench,
       tone: 'progress',
     },
@@ -291,7 +296,7 @@ export function ServiceRequestsPage() {
       key: 'Completed',
       label: 'Completed',
       value: countsByStatus.Completed,
-      meta: 'Verified and closed',
+      meta: 'Closed',
       icon: CheckCircle2,
       tone: 'completed',
     },
@@ -299,7 +304,7 @@ export function ServiceRequestsPage() {
       key: 'Rejected',
       label: 'Rejected',
       value: countsByStatus.Rejected,
-      meta: 'With recorded reasons',
+      meta: 'Declined',
       icon: XCircle,
       tone: 'rejected',
     },
@@ -307,7 +312,7 @@ export function ServiceRequestsPage() {
 
   const officeOptions = useMemo(
     () => [
-      { value: 'All', label: 'All offices' },
+      { value: 'All', label: 'All Offices' },
       ...state.offices.map((office) => ({
         value: office.code,
         label: `${office.code} · ${office.shortName}`,
@@ -319,7 +324,7 @@ export function ServiceRequestsPage() {
   const columns: DataTableColumn<ServiceRequest>[] = [
     {
       key: 'ticket',
-      header: 'Ticket & request',
+      header: 'Ticket',
       sortValue: (request) => request.ticketNumber,
       render: (request) => (
         <div className="request-cell">
@@ -334,7 +339,7 @@ export function ServiceRequestsPage() {
     },
     {
       key: 'requester',
-      header: 'Requester & office',
+      header: 'Requester',
       sortValue: (request) => request.requesterName,
       width: '21%',
       render: (request) => (
@@ -366,7 +371,9 @@ export function ServiceRequestsPage() {
         return (
           <div>
             <StatusBadge status={request.status} />
-            {showSubstage ? <p className="ops-substage-hint">{repairStage}</p> : null}
+            {showSubstage && repairStage ? (
+              <p className="ops-substage-hint">{REPAIR_STATUS_LABELS[repairStage]}</p>
+            ) : null}
           </div>
         )
       },
@@ -438,7 +445,7 @@ export function ServiceRequestsPage() {
               )}
             >
               <DropdownItem icon={Eye} onClick={() => openRequest(request.id)}>
-                View full details
+                View details
               </DropdownItem>
 
               {request.status === 'Pending' ? (
@@ -448,14 +455,14 @@ export function ServiceRequestsPage() {
                     icon={CheckCircle2}
                     onClick={() => setRowModal({ kind: 'approve', requestId: request.id })}
                   >
-                    Approve request
+                    Approve
                   </DropdownItem>
                   <DropdownItem
                     icon={XCircle}
                     danger
                     onClick={() => setRowModal({ kind: 'reject', requestId: request.id })}
                   >
-                    Reject request
+                    Reject
                   </DropdownItem>
                 </>
               ) : null}
@@ -479,7 +486,7 @@ export function ServiceRequestsPage() {
                     icon={ShieldCheck}
                     onClick={() => setRowModal({ kind: 'verify', requestId: request.id })}
                   >
-                    Verify completion report
+                    Verify completion
                   </DropdownItem>
                 </>
               ) : null}
@@ -489,7 +496,7 @@ export function ServiceRequestsPage() {
                 icon={MessageSquarePlus}
                 onClick={() => setRowModal({ kind: 'remark', requestId: request.id })}
               >
-                Add admin remark
+                Add remark
               </DropdownItem>
               {isOpen ? (
                 <DropdownItem
@@ -501,11 +508,11 @@ export function ServiceRequestsPage() {
               ) : null}
               {isRepair ? (
                 <DropdownItem icon={Wrench} onClick={() => navigate('/ticketing/repair-management')}>
-                  Open in Repair Management
+                  Open in Repairs
                 </DropdownItem>
               ) : null}
               <DropdownItem icon={Copy} onClick={() => void copyTicket(request.ticketNumber)}>
-                Copy ticket number
+                Copy ticket #
               </DropdownItem>
 
               {isOpen && request.status !== 'Pending' ? (
@@ -530,20 +537,19 @@ export function ServiceRequestsPage() {
   return (
     <div className="ops-page">
       <PageHeader
-        eyebrow="Operations"
         title="Service Requests"
-        description="Centralized administrative queue for incoming hardware repair, CCTV review and equipment borrowing requests across City Government offices."
+        description="Track and review repair, CCTV, and equipment borrowing requests."
         meta={
           <span className="page-meta">
             <span className="live-indicator" aria-hidden="true" />
-            {state.requests.length} total records · {state.requests.filter((r) => r.status === 'Pending').length}{' '}
-            pending review · Updated {formatTime(NOW)}
+            {state.requests.length} total · {state.requests.filter((r) => r.status === 'Pending').length}{' '}
+            pending · Updated {formatTime(NOW)}
           </span>
         }
         actions={
           <div className="ops-header-actions">
             <Button icon={Plus} onClick={() => setCreateOpen(true)}>
-              Log service request
+              New Request
             </Button>
             <IconButton
               icon={RefreshCw}
@@ -571,7 +577,7 @@ export function ServiceRequestsPage() {
               <div className="stat-card__head">
                 <span className="stat-card__label">{item.label}</span>
                 <span className="stat-card__icon" aria-hidden="true">
-                  <Icon size={17} strokeWidth={1.9} />
+                  <Icon size={16} strokeWidth={1.8} />
                 </span>
               </div>
               <p className="stat-card__value">{item.value}</p>
@@ -583,8 +589,8 @@ export function ServiceRequestsPage() {
 
       <Card>
         <CardHeader
-          title="All service requests"
-          subtitle="Click any row to inspect the complete ICT/ITSD form details, administrative remarks, and request history."
+          title="All Requests"
+          subtitle="Select a row to view details and history."
           count={visibleRequests.length}
         />
 
@@ -610,7 +616,7 @@ export function ServiceRequestsPage() {
             <SearchInput
               value={search}
               onChange={setSearch}
-              placeholder="Search ticket #, IBR #, requester, equipment…"
+              placeholder="Search ticket, IBR, requester, item…"
               compact
               aria-label="Search service requests"
               className="ops-toolbar__search"
@@ -618,7 +624,7 @@ export function ServiceRequestsPage() {
             <FilterSelect
               value={typeFilter}
               options={[
-                { value: 'All', label: 'All service types' },
+                { value: 'All', label: 'All Types' },
                 ...SERVICE_TYPES.map((t) => ({ value: t, label: t })),
               ]}
               onChange={handleTypeChange}
@@ -639,7 +645,7 @@ export function ServiceRequestsPage() {
             <FilterSelect
               value={priorityFilter}
               options={[
-                { value: 'All', label: 'All priorities' },
+                { value: 'All', label: 'All Priorities' },
                 ...PRIORITIES.map((p) => ({ value: p, label: p })),
               ]}
               onChange={setPriorityFilter}
@@ -760,7 +766,7 @@ export function ServiceRequestsPage() {
               ) : null}
             </div>
             <button type="button" className="ops-clear-btn" onClick={resetAllFilters}>
-              Clear all filters
+              Clear filters
             </button>
           </div>
         ) : null}
@@ -775,12 +781,12 @@ export function ServiceRequestsPage() {
             onRowClick={(request) => openRequest(request.id)}
             initialSort={{ key: 'submitted', direction: 'desc' }}
             emptyTitle={
-              hasFilters ? 'No service requests match your filters' : 'No service requests found'
+              hasFilters ? 'No matching requests' : 'No requests yet'
             }
             emptyDescription={
               hasFilters
-                ? 'Adjust or clear one or more filters to view other ITSD service requests.'
-                : 'Log a new service request to start tracking office transactions.'
+                ? 'Adjust or clear your filters.'
+                : 'Create a request to start tracking.'
             }
             emptyAction={
               hasFilters ? (
@@ -789,12 +795,12 @@ export function ServiceRequestsPage() {
                 </Button>
               ) : (
                 <Button size="sm" icon={Plus} onClick={() => setCreateOpen(true)}>
-                  Log service request
+                  New Request
                 </Button>
               )
             }
             paginationLabel="requests"
-            rowsLabel="Service requests table"
+            rowsLabel="Service requests"
           />
         </CardBody>
       </Card>

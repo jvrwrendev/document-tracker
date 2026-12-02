@@ -74,8 +74,8 @@ export function NotificationsPage() {
   function handleMarkAll() {
     markAllNotificationsRead()
     pushToast({
-      title: 'All notifications marked as read',
-      description: 'Your administrative notification center is up to date.',
+      title: 'Marked as read',
+      description: 'All notifications are now read.',
       variant: 'success',
     })
   }
@@ -83,13 +83,12 @@ export function NotificationsPage() {
   return (
     <div className="ops-page">
       <PageHeader
-        eyebrow="Administration"
-        title="Notification Center"
-        description="Operational alerts for new service requests, pending approvals, completed repair reports, scheduled CCTV reviews, and overdue equipment returns."
+        title="Notifications"
+        description="Alerts for requests, approvals, repairs, CCTV reviews, and returns."
         actions={
           unreadCount > 0 ? (
             <Button variant="secondary" icon={CheckCheck} onClick={handleMarkAll}>
-              Mark all as read ({unreadCount})
+              Mark all read ({unreadCount})
             </Button>
           ) : undefined
         }
@@ -97,9 +96,9 @@ export function NotificationsPage() {
 
       <Card>
         <CardHeader
-          title="Administrative notifications"
-          subtitle="Select any alert to inspect the related ticket or jump directly to the module."
-          icon={<Bell size={17} />}
+          title="Alerts"
+          subtitle="Select an item to open the related record."
+          icon={<Bell size={16} />}
           count={filtered.length}
         />
 
@@ -129,7 +128,7 @@ export function NotificationsPage() {
             <FilterSelect
               value={category}
               options={[
-                { value: 'All', label: 'All categories' },
+                { value: 'All', label: 'All Categories' },
                 { value: 'Service Requests', label: 'Service Requests' },
                 { value: 'Approvals', label: 'Approvals' },
                 { value: 'Repairs', label: 'Repairs' },
@@ -149,8 +148,8 @@ export function NotificationsPage() {
           {filtered.length === 0 ? (
             <EmptyState
               icon={BellOff}
-              title="No notifications to display"
-              description="Operational alerts will appear here as ITSD transactions progress."
+              title="No notifications"
+              description="New alerts will appear here."
             />
           ) : (
             <ul className="notif-center-list">

@@ -41,16 +41,16 @@ export const NAV_SECTIONS: NavSection[] = [
 export const NAV_ITEMS: NavItem[] = [
   { label: 'Dashboard', to: '/ticketing/dashboard', icon: LayoutDashboard, section: 'overview', end: true },
   { label: 'Service Requests', to: '/ticketing/service-requests', icon: Inbox, section: 'operations', badge: 'pendingRequests' },
-  { label: 'Repair Management', to: '/ticketing/repair-management', icon: Wrench, section: 'operations' },
+  { label: 'Repairs', to: '/ticketing/repair-management', icon: Wrench, section: 'operations' },
   { label: 'CCTV Review', to: '/ticketing/cctv-review', icon: Video, section: 'operations' },
-  { label: 'Equipment Borrowing', to: '/ticketing/equipment-borrowing', icon: Package, section: 'operations' },
-  { label: 'Equipment Inventory', to: '/ticketing/equipment-inventory', icon: Boxes, section: 'resources' },
-  { label: 'Technician Management', to: '/ticketing/technicians', icon: HardHat, section: 'resources' },
-  { label: 'Office Management', to: '/ticketing/offices', icon: Building2, section: 'resources' },
-  { label: 'Reports & Analytics', to: '/ticketing/reports', icon: BarChart3, section: 'administration' },
+  { label: 'Borrowing', to: '/ticketing/equipment-borrowing', icon: Package, section: 'operations' },
+  { label: 'Inventory', to: '/ticketing/equipment-inventory', icon: Boxes, section: 'resources' },
+  { label: 'Technicians', to: '/ticketing/technicians', icon: HardHat, section: 'resources' },
+  { label: 'Offices', to: '/ticketing/offices', icon: Building2, section: 'resources' },
+  { label: 'Reports', to: '/ticketing/reports', icon: BarChart3, section: 'administration' },
   { label: 'Notifications', to: '/ticketing/notifications', icon: Bell, section: 'administration', badge: 'unreadNotifications' },
   { label: 'Audit Logs', to: '/ticketing/audit-logs', icon: ScrollText, section: 'administration' },
-  { label: 'System Settings', to: '/ticketing/settings', icon: Settings, section: 'administration' },
+  { label: 'Settings', to: '/ticketing/settings', icon: Settings, section: 'administration' },
 ]
 
 export interface PageMeta {
@@ -59,19 +59,19 @@ export interface PageMeta {
 }
 
 export const PAGE_META: Record<string, PageMeta> = {
-  '/ticketing': { title: 'Dashboard', breadcrumb: 'Operations overview' },
-  '/ticketing/dashboard': { title: 'Dashboard', breadcrumb: 'Operations overview' },
+  '/ticketing': { title: 'Dashboard', breadcrumb: 'Overview' },
+  '/ticketing/dashboard': { title: 'Dashboard', breadcrumb: 'Overview' },
   '/ticketing/service-requests': { title: 'Service Requests', breadcrumb: 'Operations' },
-  '/ticketing/repair-management': { title: 'Repair Management', breadcrumb: 'Operations' },
+  '/ticketing/repair-management': { title: 'Repairs', breadcrumb: 'Operations' },
   '/ticketing/cctv-review': { title: 'CCTV Review', breadcrumb: 'Operations' },
-  '/ticketing/equipment-borrowing': { title: 'Equipment Borrowing', breadcrumb: 'Operations' },
-  '/ticketing/equipment-inventory': { title: 'Equipment Inventory', breadcrumb: 'Resources' },
-  '/ticketing/technicians': { title: 'Technician Management', breadcrumb: 'Resources' },
-  '/ticketing/offices': { title: 'Office Management', breadcrumb: 'Resources' },
-  '/ticketing/reports': { title: 'Reports & Analytics', breadcrumb: 'Administration' },
+  '/ticketing/equipment-borrowing': { title: 'Borrowing', breadcrumb: 'Operations' },
+  '/ticketing/equipment-inventory': { title: 'Inventory', breadcrumb: 'Resources' },
+  '/ticketing/technicians': { title: 'Technicians', breadcrumb: 'Resources' },
+  '/ticketing/offices': { title: 'Offices', breadcrumb: 'Resources' },
+  '/ticketing/reports': { title: 'Reports', breadcrumb: 'Administration' },
   '/ticketing/notifications': { title: 'Notifications', breadcrumb: 'Administration' },
   '/ticketing/audit-logs': { title: 'Audit Logs', breadcrumb: 'Administration' },
-  '/ticketing/settings': { title: 'System Settings', breadcrumb: 'Administration' },
+  '/ticketing/settings': { title: 'Settings', breadcrumb: 'Administration' },
 }
 
 export interface ServiceTypeMeta {

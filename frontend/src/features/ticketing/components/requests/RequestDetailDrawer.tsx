@@ -37,6 +37,7 @@ import {
   BorrowingStatusBadge,
   CctvStatusBadge,
   PriorityBadge,
+  REPAIR_STATUS_LABELS,
   RepairStatusBadge,
   StatusBadge,
   TypeBadge,
@@ -78,8 +79,8 @@ const REPAIR_PIPELINE: { label: string; stages: RepairStatus[] }[] = [
   { label: 'Approved', stages: ['Approved', 'Assigned', 'In Progress', 'Awaiting Verification', 'Completed'] },
   { label: 'Assigned', stages: ['Assigned', 'In Progress', 'Awaiting Verification', 'Completed'] },
   { label: 'In Progress', stages: ['In Progress', 'Awaiting Verification', 'Completed'] },
-  { label: 'Verification', stages: ['Awaiting Verification', 'Completed'] },
-  { label: 'Verified', stages: ['Completed'] },
+  { label: 'Review', stages: ['Awaiting Verification', 'Completed'] },
+  { label: 'Closed', stages: ['Completed'] },
 ]
 
 function RepairProgressStepper({ stage }: { stage: RepairStatus }) {
@@ -355,14 +356,13 @@ export function RequestDetailDrawer({
               <>
                 {canVerifyRepair ? (
                   <div style={{ paddingTop: 14 }}>
-                    <Callout tone="info" title="Completion report ready for verification">
-                      Review the ICT personnel report below and verify operational readiness to
-                      close {request.ticketNumber}.
+                    <Callout tone="info" title="Report awaiting review">
+                      Review the technician report below before closing {request.ticketNumber}.
                     </Callout>
                   </div>
                 ) : null}
 
-                <DetailSection title="Requester & form identification">
+                <DetailSection title="Requester & Form">
                   <dl className="detail-grid">
                     <DetailField label="Requester name" value={request.requesterName} />
                     <DetailField
@@ -618,17 +618,17 @@ export function RequestDetailDrawer({
               {canDecide ? (
                 <>
                   <Clock3 size={14} />
-                  Awaiting administrative decision
+                  Awaiting approval
                 </>
               ) : canVerifyRepair ? (
                 <>
                   <ShieldCheck size={14} />
-                  Awaiting admin verification
+                  Awaiting Review
                 </>
               ) : (
                 <>
                   <ClipboardCheck size={14} />
-                  {isRepair && repairStage ? repairStage : request.status} · Updated{' '}
+                  {isRepair && repairStage ? REPAIR_STATUS_LABELS[repairStage] : request.status} · Updated{' '}
                   {formatDate(request.updatedAt)}
                 </>
               )}

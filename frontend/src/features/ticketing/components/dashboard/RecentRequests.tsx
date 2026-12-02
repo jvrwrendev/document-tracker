@@ -135,11 +135,11 @@ export function RecentRequests({
             </DropdownItem>
             {request.status === 'Pending' ? (
               <DropdownItem icon={ClipboardCheck} onClick={() => openRequest(request.id)}>
-                Review approval
+                Review
               </DropdownItem>
             ) : null}
             <DropdownItem icon={Copy} onClick={() => void copyTicket(request.ticketNumber)}>
-              Copy ticket number
+              Copy ticket #
             </DropdownItem>
           </Dropdown>
         </div>
@@ -149,21 +149,21 @@ export function RecentRequests({
 
   const isSearching = search.trim().length > 0
   const emptyTitle = hasFilters
-    ? 'No requests match the selected filters'
+    ? 'No matching requests'
     : isSearching
-      ? 'No requests match your search'
-      : 'No recent service requests'
+      ? 'No matching requests'
+      : 'No recent requests'
   const emptyDescription = hasFilters
-    ? 'Adjust the period or service type to see more requests.'
+    ? 'Adjust the period or service type filter.'
     : isSearching
-      ? 'Try a different ticket number, requester or office.'
-      : 'New submissions will appear here as offices lodge requests.'
+      ? 'Try a different ticket, requester, or office.'
+      : 'New submissions will appear here.'
 
   return (
     <Card className="recent-requests-card">
       <CardHeader
-        title="Recent service requests"
-        subtitle="Latest submissions across all ITSD service types."
+        title="Recent Requests"
+        subtitle="Latest submissions across all services."
         actions={
           <div className="card-header__tools">
             <SearchInput

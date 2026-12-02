@@ -130,8 +130,8 @@ export function EquipmentFormModal({
     <Modal
       open={open}
       onClose={onClose}
-      title={editing ? `Edit equipment · ${editing.tagNumber}` : 'Register new equipment'}
-      description="Maintain accurate property accountability (PAR), serial, tag, and availability records."
+      title={editing ? `Edit Equipment · ${editing.tagNumber}` : 'Add Equipment'}
+      description="Enter asset tag, serial, PAR, and availability details."
       size="lg"
       icon={
         <span className="confirm-icon confirm-icon--default" aria-hidden="true">
@@ -143,7 +143,7 @@ export function EquipmentFormModal({
           <Button variant="secondary" onClick={onClose}>
             Cancel
           </Button>
-          <Button onClick={handleSave}>{editing ? 'Save changes' : 'Add equipment'}</Button>
+          <Button onClick={handleSave}>{editing ? 'Save Changes' : 'Add Equipment'}</Button>
         </>
       }
     >

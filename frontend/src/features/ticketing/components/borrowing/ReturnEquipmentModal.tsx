@@ -71,10 +71,10 @@ export function ReturnEquipmentModal({
       verificationRemarks,
     })
     pushToast({
-      title: 'Equipment return verified',
+      title: 'Return recorded',
       description: `${equipment?.tagNumber ?? request?.ticketNumber ?? 'Equipment'} marked ${
         damaged ? 'Under Repair' : 'Available'
-      } and borrowing transaction closed.`,
+      }.`,
       variant: 'success',
     })
     onClose()
@@ -84,8 +84,8 @@ export function ReturnEquipmentModal({
     <Modal
       open={open}
       onClose={onClose}
-      title="Process Equipment Return & Verification"
-      description="Record return acknowledgment signature, inspect physical condition, and close the borrowing transaction."
+      title="Record Return"
+      description="Verify item condition and borrower sign-off to close this loan."
       size="lg"
       icon={
         <span className="confirm-icon confirm-icon--success" aria-hidden="true">
@@ -98,7 +98,7 @@ export function ReturnEquipmentModal({
             Cancel
           </Button>
           <Button onClick={handleConfirm} disabled={!checkVerified || !returnedSignature.trim()}>
-            Verify return &amp; close
+            Verify Return
           </Button>
         </>
       }

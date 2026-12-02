@@ -186,8 +186,8 @@ export function CreateRequestModal({
     })
 
     pushToast({
-      title: 'Service request logged',
-      description: `${result.ticketNumber} (${result.ibrNumber}) was created and queued for administrative review.`,
+      title: 'Request created',
+      description: `${result.ticketNumber} (${result.ibrNumber}) added to queue.`,
       variant: 'success',
     })
     onClose()
@@ -198,8 +198,8 @@ export function CreateRequestModal({
     <Modal
       open={open}
       onClose={onClose}
-      title={lockType ? `Log ${defaultType.toLowerCase()} request` : 'Log service request'}
-      description="Digitized ICT/ITSD Service Request Form. Captures original paper-form fields and assigns a unique tracking number."
+      title={lockType ? `New ${defaultType} Request` : 'New Request'}
+      description="Enter requester and service details to create a ticket."
       size="lg"
       icon={
         <span className="confirm-icon confirm-icon--default" aria-hidden="true">
@@ -211,19 +211,18 @@ export function CreateRequestModal({
           <Button variant="secondary" onClick={onClose}>
             Cancel
           </Button>
-          <Button onClick={handleSubmit}>Create service request</Button>
+          <Button onClick={handleSubmit}>Create Request</Button>
         </>
       }
     >
       {possibleDuplicate ? (
-        <Callout tone="warning" title="Potential duplicate request detected">
-          An open {possibleDuplicate.type.toLowerCase()} request ({possibleDuplicate.ticketNumber})
-          already exists for {possibleDuplicate.officeName}: “{possibleDuplicate.summary}”. Verify
-          this is a distinct request before submitting.
+        <Callout tone="warning" title="Possible duplicate">
+          Open {possibleDuplicate.type.toLowerCase()} ticket ({possibleDuplicate.ticketNumber})
+          exists for {possibleDuplicate.officeName}: “{possibleDuplicate.summary}”.
         </Callout>
       ) : null}
 
-      <p className="form-section-title">1. Requester &amp; office information</p>
+      <p className="form-section-title">Requester &amp; Office</p>
       <div className="form-grid">
         <SelectField
           label="Requesting office"
@@ -286,7 +285,7 @@ export function CreateRequestModal({
         />
       </div>
 
-      <p className="form-section-title">2. Service &amp; equipment details</p>
+      <p className="form-section-title">Service Details</p>
       <div className="form-grid">
         <SelectField
           label="Service type"

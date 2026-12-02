@@ -64,8 +64,8 @@ export function VerifyRepairModal({
       equipmentCondition,
     })
     pushToast({
-      title: 'Repair verified and closed',
-      description: `${request.ticketNumber} is now Completed.${linkedEquipment ? ` ${linkedEquipment.tagNumber} returned to Available.` : ''}`,
+      title: 'Repair closed',
+      description: `${request.ticketNumber} verified and completed.`,
       variant: 'success',
     })
     onClose()
@@ -74,13 +74,13 @@ export function VerifyRepairModal({
   function handleRework() {
     if (!request) return
     if (!reworkReason.trim()) {
-      setError('Specify what needs to be reworked before returning to the technician.')
+      setError('Specify what needs to be reworked.')
       return
     }
     returnRepairForRework(request.id, reworkReason)
     pushToast({
       title: 'Returned for rework',
-      description: `${request.ticketNumber} was sent back to In Progress for further servicing.`,
+      description: `${request.ticketNumber} moved back to In Progress.`,
       variant: 'info',
     })
     onClose()
@@ -90,11 +90,11 @@ export function VerifyRepairModal({
     <Modal
       open={open}
       onClose={onClose}
-      title={mode === 'verify' ? 'Verify repair completion report' : 'Return repair for rework'}
+      title={mode === 'verify' ? 'Verify Repair' : 'Return for Rework'}
       description={
         mode === 'verify'
-          ? 'Review the technician report and confirm operational readiness before closing this hardware repair.'
-          : 'Send this repair back to In Progress with clear instructions for the assigned technician.'
+          ? 'Review the technician report and confirm before closing.'
+          : 'Return this repair to In Progress with instructions.'
       }
       size="lg"
       icon={
@@ -120,13 +120,13 @@ export function VerifyRepairModal({
                 setError('')
               }}
             >
-              Return for rework
+              Return for Rework
             </Button>
             <Button variant="secondary" onClick={onClose}>
               Cancel
             </Button>
             <Button onClick={handleVerify} disabled={!allChecked}>
-              Verify &amp; close repair
+              Verify &amp; Close
             </Button>
           </>
         ) : (
@@ -138,10 +138,10 @@ export function VerifyRepairModal({
                 setError('')
               }}
             >
-              Back to verification
+              Back
             </Button>
             <Button variant="danger" onClick={handleRework}>
-              Confirm return for rework
+              Confirm Rework
             </Button>
           </>
         )

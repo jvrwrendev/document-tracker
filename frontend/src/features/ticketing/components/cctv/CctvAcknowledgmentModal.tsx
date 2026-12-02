@@ -64,8 +64,8 @@ export function CctvAcknowledgmentModal({
       verificationRemarks,
     })
     pushToast({
-      title: 'CCTV review verified and closed',
-      description: `Client acknowledgment for ${request.ticketNumber} has been verified and recorded.`,
+      title: 'CCTV review closed',
+      description: `${request.ticketNumber} acknowledgment verified.`,
       variant: 'success',
     })
     onClose()
@@ -75,8 +75,8 @@ export function CctvAcknowledgmentModal({
     <Modal
       open={open}
       onClose={onClose}
-      title="Record & verify client acknowledgment"
-      description={`A CCTV review request cannot be closed until the client signs the completion acknowledgment and ITSD verifies it.`}
+      title="Verify Acknowledgment"
+      description="Confirm client sign-off and privacy compliance before closing."
       size="lg"
       icon={
         <span className="confirm-icon confirm-icon--success" aria-hidden="true">
@@ -89,7 +89,7 @@ export function CctvAcknowledgmentModal({
             Cancel
           </Button>
           <Button onClick={handleConfirm} disabled={!ready}>
-            Verify acknowledgment &amp; close
+            Verify &amp; Close
           </Button>
         </>
       }

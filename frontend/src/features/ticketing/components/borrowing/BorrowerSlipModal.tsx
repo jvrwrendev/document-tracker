@@ -87,7 +87,7 @@ export function BorrowerSlipModal({
     })
     pushToast({
       title: 'Equipment released',
-      description: `${selectedUnit.name} (${selectedUnit.tagNumber}) released to ${request.officeCode}. Inventory updated to Borrowed.`,
+      description: `${selectedUnit.tagNumber} released to ${request.officeCode}.`,
       variant: 'success',
     })
     onClose()
@@ -97,8 +97,8 @@ export function BorrowerSlipModal({
     <Modal
       open={open}
       onClose={onClose}
-      title="Complete Borrower Slip & Release Equipment"
-      description="Digitized ITSD Equipment Borrower Slip preserving all original paper-form fields, PAR details, and release signatures."
+      title="Issue Borrower Slip"
+      description="Assign an available item, record borrower sign-off, and release."
       size="lg"
       icon={
         <span className="confirm-icon confirm-icon--default" aria-hidden="true">
@@ -114,7 +114,7 @@ export function BorrowerSlipModal({
             onClick={handleConfirm}
             disabled={!selectedUnit || selectedUnit.status !== 'Available'}
           >
-            Sign slip &amp; release equipment
+            Release Equipment
           </Button>
         </>
       }

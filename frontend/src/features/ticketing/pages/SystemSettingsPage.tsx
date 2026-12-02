@@ -26,8 +26,8 @@ export function SystemSettingsPage() {
     if (!confirmSave) return
     updateSettings(draft, confirmSave.section, confirmSave.summary)
     pushToast({
-      title: 'System settings saved',
-      description: `${confirmSave.section} updated and recorded in the administrative audit log.`,
+      title: 'Settings saved',
+      description: `${confirmSave.section} updated.`,
       variant: 'success',
     })
     setConfirmSave(null)
@@ -56,14 +56,12 @@ export function SystemSettingsPage() {
   return (
     <div className="ops-page">
       <PageHeader
-        eyebrow="Administration"
-        title="System Settings"
-        description="Configure organization information, document numbering formats, service and equipment categories, and administrative notification preferences."
+        title="Settings"
+        description="Manage organization details, numbering formats, categories, and alerts."
       />
 
-      <Callout tone="info" title="Audit-logged configuration management">
-        Changes to system configurations require administrator confirmation and are permanently
-        recorded in the Audit Logs module.
+      <Callout tone="info" title="Audit Logged">
+        Saved changes require confirmation and are recorded in Audit Logs.
       </Callout>
 
       <Card>
@@ -71,10 +69,10 @@ export function SystemSettingsPage() {
           <div className="ops-toolbar__tabs" style={{ borderBottom: 0 }}>
             <Tabs
               items={[
-                { id: 'general', label: 'Organization & General' },
-                { id: 'numbering', label: 'Document Numbering' },
-                { id: 'categories', label: 'Categories & Statuses' },
-                { id: 'notifications', label: 'Notification Preferences' },
+                { id: 'general', label: 'General' },
+                { id: 'numbering', label: 'Numbering' },
+                { id: 'categories', label: 'Categories' },
+                { id: 'notifications', label: 'Notifications' },
               ]}
               activeId={tab}
               onChange={(id) => setTab(id as SettingsTab)}
@@ -86,9 +84,9 @@ export function SystemSettingsPage() {
         {tab === 'general' ? (
           <>
             <CardHeader
-              title="General & organization information"
-              subtitle="Displayed on official printable reports, Borrower Slips, and administrative footers."
-              icon={<Building2 size={17} />}
+              title="General Information"
+              subtitle="Shown on printable reports, Borrower Slips, and footers."
+              icon={<Building2 size={16} />}
             />
             <CardBody>
               <div className="form-grid">
@@ -150,9 +148,9 @@ export function SystemSettingsPage() {
         {tab === 'numbering' ? (
           <>
             <CardHeader
-              title="Document numbering configuration"
-              subtitle="Control prefixes and year formatting for tickets, IBR numbers, PAR references, and audit IDs."
-              icon={<FileDigit size={17} />}
+              title="Document Numbering"
+              subtitle="Prefixes and year format for tickets, IBR, PAR, and audit IDs."
+              icon={<FileDigit size={16} />}
             />
             <CardBody>
               <div className="form-grid">
@@ -271,9 +269,9 @@ export function SystemSettingsPage() {
         {tab === 'categories' ? (
           <>
             <CardHeader
-              title="Categories, priorities & workflow statuses"
-              subtitle="Reference taxonomy for ITSD service requests and equipment inventory."
-              icon={<Tag size={17} />}
+              title="Categories & Statuses"
+              subtitle="Reference labels for requests and equipment."
+              icon={<Tag size={16} />}
             />
             <CardBody>
               <div className="settings-group">
@@ -362,9 +360,9 @@ export function SystemSettingsPage() {
         {tab === 'notifications' ? (
           <>
             <CardHeader
-              title="Administrative notification preferences"
-              subtitle="Choose which operational events generate alerts in the ITSD Admin Console."
-              icon={<Bell size={17} />}
+              title="Notification Preferences"
+              subtitle="Choose which events create alerts."
+              icon={<Bell size={16} />}
             />
             <CardBody>
               <div className="settings-toggles">
@@ -427,9 +425,9 @@ export function SystemSettingsPage() {
         open={Boolean(confirmSave)}
         onClose={() => setConfirmSave(null)}
         onConfirm={handleSaveConfirmed}
-        title="Confirm system configuration update"
-        description={`Save changes to ${confirmSave?.section ?? 'System Settings'}? This modification will be permanently logged in the Audit Logs.`}
-        confirmLabel="Save configuration"
+        title="Save settings?"
+        description={`Update ${confirmSave?.section ?? 'Settings'}? Changes are recorded in Audit Logs.`}
+        confirmLabel="Save"
         icon={
           <span className="confirm-icon confirm-icon--default" aria-hidden="true">
             <Settings size={19} />

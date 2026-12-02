@@ -94,7 +94,7 @@ export function EquipmentInventoryPage() {
   const columns: DataTableColumn<Equipment>[] = [
     {
       key: 'name',
-      header: 'Equipment & tag',
+      header: 'Equipment',
       sortValue: (item) => item.name,
       render: (item) => {
         const Icon = EQUIPMENT_ICONS[item.category] ?? Boxes
@@ -127,7 +127,7 @@ export function EquipmentInventoryPage() {
     },
     {
       key: 'par',
-      header: 'PAR accountability',
+      header: 'PAR Record',
       sortValue: (item) => item.parNumber,
       width: '21%',
       render: (item) => (
@@ -145,7 +145,7 @@ export function EquipmentInventoryPage() {
       render: (item) => (
         <div className="stacked-cell">
           <span className="stacked-cell__primary">{item.location}</span>
-          <span className="stacked-cell__secondary">Condition: {item.condition}</span>
+          <span className="stacked-cell__secondary">{item.condition}</span>
         </div>
       ),
     },
@@ -175,7 +175,7 @@ export function EquipmentInventoryPage() {
       render: (item) => (
         <div className="table__actions" onClick={(e) => e.stopPropagation()}>
           <Dropdown
-            width={185}
+            width={168}
             menuLabel={`Actions for ${item.tagNumber}`}
             trigger={(props) => (
               <button type="button" className="row-action" aria-label={`Actions for ${item.tagNumber}`} {...props}>
@@ -184,7 +184,7 @@ export function EquipmentInventoryPage() {
             )}
           >
             <DropdownItem icon={Eye} onClick={() => setSelectedId(item.id)}>
-              View specs &amp; history
+              View details
             </DropdownItem>
             <DropdownItem
               icon={Pencil}
@@ -193,7 +193,7 @@ export function EquipmentInventoryPage() {
                 setFormOpen(true)
               }}
             >
-              Edit equipment
+              Edit
             </DropdownItem>
           </Dropdown>
         </div>
@@ -204,9 +204,8 @@ export function EquipmentInventoryPage() {
   return (
     <div className="ops-page">
       <PageHeader
-        eyebrow="Resources"
-        title="Equipment Inventory"
-        description="Official ITSD ICT asset registry tracking tag numbers, serial numbers, Property Acknowledgment Receipts (PAR), availability, and borrowing/repair history."
+        title="Inventory"
+        description="Manage ICT assets, PAR records, and equipment availability."
         actions={
           <Button
             icon={Plus}
@@ -215,7 +214,7 @@ export function EquipmentInventoryPage() {
               setFormOpen(true)
             }}
           >
-            Add equipment
+            Add Equipment
           </Button>
         }
       />
@@ -227,8 +226,8 @@ export function EquipmentInventoryPage() {
           onClick={() => setStatusFilter('All')}
         >
           <div className="stat-card__head">
-            <span className="stat-card__label">Registered units</span>
-            <span className="stat-card__icon"><Boxes size={17} /></span>
+            <span className="stat-card__label">Total Units</span>
+            <span className="stat-card__icon"><Boxes size={16} /></span>
           </div>
           <p className="stat-card__value">{state.equipment.length}</p>
           <p className="stat-card__meta">All categories</p>
@@ -241,10 +240,10 @@ export function EquipmentInventoryPage() {
         >
           <div className="stat-card__head">
             <span className="stat-card__label">Available</span>
-            <span className="stat-card__icon"><CheckCircle2 size={17} /></span>
+            <span className="stat-card__icon"><CheckCircle2 size={16} /></span>
           </div>
           <p className="stat-card__value">{counts.map.Available}</p>
-          <p className="stat-card__meta">Ready for borrowing</p>
+          <p className="stat-card__meta">Ready to lend</p>
         </button>
 
         <button
@@ -254,10 +253,10 @@ export function EquipmentInventoryPage() {
         >
           <div className="stat-card__head">
             <span className="stat-card__label">Borrowed</span>
-            <span className="stat-card__icon"><Package size={17} /></span>
+            <span className="stat-card__icon"><Package size={16} /></span>
           </div>
           <p className="stat-card__value">{counts.map.Borrowed}</p>
-          <p className="stat-card__meta">Released to offices</p>
+          <p className="stat-card__meta">Checked out</p>
         </button>
 
         <button
@@ -266,11 +265,11 @@ export function EquipmentInventoryPage() {
           onClick={() => setStatusFilter(statusFilter === 'Under Repair' ? 'All' : 'Under Repair')}
         >
           <div className="stat-card__head">
-            <span className="stat-card__label">Under repair</span>
-            <span className="stat-card__icon"><Wrench size={17} /></span>
+            <span className="stat-card__label">Under Repair</span>
+            <span className="stat-card__icon"><Wrench size={16} /></span>
           </div>
           <p className="stat-card__value">{counts.map['Under Repair']}</p>
-          <p className="stat-card__meta">In ITSD servicing</p>
+          <p className="stat-card__meta">In servicing</p>
         </button>
 
         <button
@@ -279,28 +278,28 @@ export function EquipmentInventoryPage() {
           onClick={() => setStatusFilter(statusFilter === 'Unavailable' ? 'All' : 'Unavailable')}
         >
           <div className="stat-card__head">
-            <span className="stat-card__label">Unavailable / Retired</span>
-            <span className="stat-card__icon"><AlertTriangle size={17} /></span>
+            <span className="stat-card__label">Unavailable</span>
+            <span className="stat-card__icon"><AlertTriangle size={16} /></span>
           </div>
           <p className="stat-card__value">{counts.map.Unavailable + counts.map.Retired}</p>
-          <p className="stat-card__meta">Blocked from loans</p>
+          <p className="stat-card__meta">Out of service</p>
         </button>
 
         <div className="stat-card stat-card--assigned">
           <div className="stat-card__head">
-            <span className="stat-card__label">Asset valuation</span>
-            <span className="stat-card__icon"><Layers size={17} /></span>
+            <span className="stat-card__label">Total Value</span>
+            <span className="stat-card__icon"><Layers size={16} /></span>
           </div>
           <p className="stat-card__value" style={{ fontSize: 19 }}>{peso(counts.totalValue)}</p>
-          <p className="stat-card__meta">Total PAR value</p>
+          <p className="stat-card__meta">PAR valuation</p>
         </div>
       </section>
 
       <Card>
         <CardHeader
-          title="Equipment register"
-          subtitle="Click any equipment row to inspect PAR accountability, borrowing history, and repair history."
-          icon={<Boxes size={17} />}
+          title="Equipment Register"
+          subtitle="Select an item to view PAR details and history."
+          icon={<Boxes size={16} />}
           count={filtered.length}
         />
 
@@ -309,7 +308,7 @@ export function EquipmentInventoryPage() {
             <SearchInput
               value={search}
               onChange={setSearch}
-              placeholder="Search name, tag #, serial #, PAR #, office…"
+              placeholder="Search name, tag, serial, PAR, location…"
               compact
               aria-label="Search equipment inventory"
               className="ops-toolbar__search"
@@ -317,7 +316,7 @@ export function EquipmentInventoryPage() {
             <FilterSelect
               value={categoryFilter}
               options={[
-                { value: 'All', label: 'All categories' },
+                { value: 'All', label: 'All Categories' },
                 ...EQUIPMENT_CATEGORIES.map((c) => ({ value: c, label: c })),
               ]}
               onChange={setCategoryFilter}
@@ -329,7 +328,7 @@ export function EquipmentInventoryPage() {
             <FilterSelect
               value={statusFilter}
               options={[
-                { value: 'All', label: 'All statuses' },
+                { value: 'All', label: 'All Statuses' },
                 ...EQUIPMENT_STATUSES.map((s) => ({ value: s, label: s })),
               ]}
               onChange={setStatusFilter}
@@ -348,7 +347,7 @@ export function EquipmentInventoryPage() {
                   setSearch('')
                 }}
               >
-                <X size={13} /> Clear filters
+                <X size={13} /> Clear
               </button>
             ) : null}
           </div>
@@ -362,10 +361,10 @@ export function EquipmentInventoryPage() {
             pageSize={10}
             onRowClick={(item) => setSelectedId(item.id)}
             initialSort={{ key: 'name', direction: 'asc' }}
-            emptyTitle="No equipment matches your filters"
-            emptyDescription="Adjust filters or register a new equipment unit."
-            paginationLabel="equipment units"
-            rowsLabel="Equipment inventory table"
+            emptyTitle="No matching equipment"
+            emptyDescription="Adjust filters or add a new item."
+            paginationLabel="items"
+            rowsLabel="Equipment inventory"
           />
         </CardBody>
       </Card>

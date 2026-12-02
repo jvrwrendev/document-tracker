@@ -20,8 +20,8 @@ export function TechnicianWorkload({
   return (
     <Card className="workload-card">
       <CardHeader
-        title="Technician workload"
-        subtitle="Current open assignments against capacity."
+        title="Technician Workload"
+        subtitle="Open assignments by capacity."
         actions={
           <Link to="/ticketing/technicians" className="text-link">
             Manage
@@ -46,8 +46,8 @@ export function TechnicianWorkload({
         <div className="workload-empty">
           <EmptyState
             icon={HardHat}
-            title="No technicians registered"
-            description="Technician records will appear here once added."
+            title="No technicians"
+            description="Add technicians to track workload."
             compact
           />
         </div>
@@ -80,9 +80,9 @@ export function TechnicianWorkload({
                   </div>
                   <div className="workload-row__meta">
                     <span>
-                      <strong>{row.active}</strong> active of {tech.capacity} capacity
+                      <strong>{row.active}</strong> / {tech.capacity} active
                     </span>
-                    <span>{row.completed} completed</span>
+                    <span>{row.completed} done</span>
                   </div>
                 </div>
               </div>
@@ -91,8 +91,7 @@ export function TechnicianWorkload({
         </div>
       )}
       <p className="workload-card__note">
-        Availability reflects current assignments. Reassignment is managed in Technician
-        Management.
+        Manage assignments in Technicians.
       </p>
     </Card>
   )

@@ -75,8 +75,8 @@ export function MonthlyTrends({
   return (
     <Card className="trends-card">
       <CardHeader
-        title="Monthly request trends"
-        subtitle={`Monthly request volume · ${firstMonth}–${lastMonth} 2026`}
+        title="Monthly Trends"
+        subtitle={`Volume · ${firstMonth}–${lastMonth} 2026`}
         actions={
           typeFilter === 'All' ? (
             <div className="trend-legend" role="group" aria-label="Toggle chart series">
@@ -116,9 +116,9 @@ export function MonthlyTrends({
           <span className="trends-empty__icon">
             <BarChart3 size={22} />
           </span>
-          <p className="trends-empty__title">All series are hidden</p>
+          <p className="trends-empty__title">All series hidden</p>
           <p className="trends-empty__text">
-            Select a service type in the legend above to display its monthly volume.
+            Select a service above to display data.
           </p>
         </div>
       ) : points.every((point) => point.total === 0) ? (
@@ -126,9 +126,9 @@ export function MonthlyTrends({
           <span className="trends-empty__icon">
             <BarChart3 size={22} />
           </span>
-          <p className="trends-empty__title">No request activity to chart</p>
+          <p className="trends-empty__title">No activity</p>
           <p className="trends-empty__text">
-            Submissions will appear here once offices start lodging requests.
+            New requests will appear here.
           </p>
         </div>
       ) : (
@@ -266,7 +266,7 @@ export function MonthlyTrends({
           </div>
           <p className="trend-chart__caption">
             <span className="trend-chart__caption-dot" aria-hidden="true" />
-            Based on request submission dates. Hover the chart to inspect monthly volume.
+            Based on submission date. Hover to inspect.
           </p>
         </div>
       )}

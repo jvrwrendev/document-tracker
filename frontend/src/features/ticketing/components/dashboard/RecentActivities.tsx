@@ -41,8 +41,8 @@ export function RecentActivities({
   return (
     <Card className="activities-card">
       <CardHeader
-        title="Recent administrative activity"
-        subtitle="Audit-tracked actions across ITSD operations."
+        title="Recent Activity"
+        subtitle="Latest logged actions."
         actions={
           <Link to="/ticketing/audit-logs" className="text-link">
             Audit logs
@@ -88,7 +88,7 @@ export function RecentActivities({
         </ol>
       )}
       <p className="activities-card__note">
-        Administrative decisions are retained for accountability and cannot be edited.
+        All actions are permanently recorded in Audit Logs.
       </p>
     </Card>
   )

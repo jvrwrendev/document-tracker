@@ -40,11 +40,22 @@ const REPAIR_STATUS_CLASS: Record<RepairStatus, string> = {
   Cancelled: 'badge--cancelled',
 }
 
+export const REPAIR_STATUS_LABELS: Record<RepairStatus, string> = {
+  'Pending Review': 'Pending',
+  Approved: 'Approved',
+  Assigned: 'Assigned',
+  'In Progress': 'In Progress',
+  'Awaiting Verification': 'Awaiting Review',
+  Completed: 'Completed',
+  Rejected: 'Rejected',
+  Cancelled: 'Cancelled',
+}
+
 export function RepairStatusBadge({ status, dot = true }: { status: RepairStatus; dot?: boolean }) {
   return (
     <span className={cx('badge', 'status-badge', 'repair-badge', REPAIR_STATUS_CLASS[status])}>
       {dot ? <span className="badge__dot" aria-hidden="true" /> : null}
-      {status}
+      {REPAIR_STATUS_LABELS[status]}
     </span>
   )
 }
@@ -60,11 +71,22 @@ const CCTV_STATUS_CLASS: Record<CctvStatus, string> = {
   Cancelled: 'badge--cancelled',
 }
 
+export const CCTV_STATUS_LABELS: Record<CctvStatus, string> = {
+  'Pending Review': 'Pending',
+  Approved: 'Approved',
+  Scheduled: 'Scheduled',
+  'In Review': 'In Review',
+  'Awaiting Verification': 'Awaiting Review',
+  Completed: 'Completed',
+  Rejected: 'Rejected',
+  Cancelled: 'Cancelled',
+}
+
 export function CctvStatusBadge({ status, dot = true }: { status: CctvStatus; dot?: boolean }) {
   return (
     <span className={cx('badge', 'status-badge', CCTV_STATUS_CLASS[status])}>
       {dot ? <span className="badge__dot" aria-hidden="true" /> : null}
-      {status}
+      {CCTV_STATUS_LABELS[status]}
     </span>
   )
 }
@@ -79,6 +101,16 @@ const BORROWING_STATUS_CLASS: Record<BorrowingStatus, string> = {
   Cancelled: 'badge--cancelled',
 }
 
+export const BORROWING_STATUS_LABELS: Record<BorrowingStatus, string> = {
+  'Pending Review': 'Pending',
+  Approved: 'Approved',
+  Released: 'Released',
+  Overdue: 'Overdue',
+  Completed: 'Completed',
+  Rejected: 'Rejected',
+  Cancelled: 'Cancelled',
+}
+
 export function BorrowingStatusBadge({
   status,
   dot = true,
@@ -89,7 +121,7 @@ export function BorrowingStatusBadge({
   return (
     <span className={cx('badge', 'status-badge', BORROWING_STATUS_CLASS[status])}>
       {dot ? <span className="badge__dot" aria-hidden="true" /> : null}
-      {status}
+      {BORROWING_STATUS_LABELS[status]}
     </span>
   )
 }

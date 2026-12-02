@@ -60,7 +60,7 @@ export function ApproveRequestDialog({
     approveRequest(request.id, remarks)
     pushToast({
       title: 'Request approved',
-      description: `${request.ticketNumber} is now approved. Recorded in request history and audit log.`,
+      description: `${request.ticketNumber} approved.`,
       variant: 'success',
     })
     onClose()
@@ -72,20 +72,19 @@ export function ApproveRequestDialog({
       open={open}
       onClose={onClose}
       onConfirm={handleConfirm}
-      title="Approve service request"
-      description="This decision will be recorded in the request history and audit trail."
-      confirmLabel="Approve request"
+      title="Approve Request"
+      description="This decision is logged in the ticket history."
+      confirmLabel="Approve"
       tone="success"
       size="md"
     >
       <RequestSummaryBlock request={request} />
       <TextareaField
-        label="Administrative remarks"
+        label="Remarks"
         rows={3}
         value={remarks}
         onChange={(event) => setRemarks(event.target.value)}
-        placeholder="Add instructions or context for the requesting office or assigned technician…"
-        hint="Optional. Remarks are recorded in the request history."
+        placeholder="Optional notes for the office or technician…"
       />
     </ConfirmDialog>
   )
@@ -119,13 +118,13 @@ export function RejectRequestDialog({
   function handleConfirm() {
     if (!request) return
     if (!reason.trim()) {
-      setError('A rejection reason is required before this request can be rejected.')
+      setError('Enter a reason for rejection.')
       return
     }
     rejectRequest(request.id, reason)
     pushToast({
       title: 'Request rejected',
-      description: `The rejection reason for ${request.ticketNumber} has been logged.`,
+      description: `${request.ticketNumber} rejected.`,
       variant: 'info',
     })
     onClose()
@@ -137,9 +136,9 @@ export function RejectRequestDialog({
       open={open}
       onClose={onClose}
       onConfirm={handleConfirm}
-      title="Reject service request"
-      description="The requesting office will see the recorded reason. Rejection cannot be undone."
-      confirmLabel="Reject request"
+      title="Reject Request"
+      description="The recorded reason will be visible to the requesting office."
+      confirmLabel="Reject"
       tone="danger"
       size="md"
     >
@@ -154,8 +153,7 @@ export function RejectRequestDialog({
           setReason(event.target.value)
           if (event.target.value.trim()) setError('')
         }}
-        placeholder="Explain why this request cannot be accommodated…"
-        hint="Required by ITSD policy for every rejected request."
+        placeholder="State why this request cannot be approved…"
       />
     </ConfirmDialog>
   )
@@ -189,13 +187,13 @@ export function CancelRequestDialog({
   function handleConfirm() {
     if (!request) return
     if (!reason.trim()) {
-      setError('Provide a reason for cancelling this request.')
+      setError('Enter a reason for cancellation.')
       return
     }
     cancelRequest(request.id, reason)
     pushToast({
       title: 'Request cancelled',
-      description: `${request.ticketNumber} was cancelled and recorded in the audit log.`,
+      description: `${request.ticketNumber} cancelled.`,
       variant: 'info',
     })
     onClose()
@@ -207,9 +205,9 @@ export function CancelRequestDialog({
       open={open}
       onClose={onClose}
       onConfirm={handleConfirm}
-      title="Cancel service request"
-      description="Cancelling closes the ticket without completion and releases any linked repair equipment status."
-      confirmLabel="Cancel request"
+      title="Cancel Request"
+      description="Closes the ticket and releases any linked equipment."
+      confirmLabel="Cancel Request"
       tone="danger"
       size="md"
     >
@@ -224,7 +222,7 @@ export function CancelRequestDialog({
           setReason(event.target.value)
           if (event.target.value.trim()) setError('')
         }}
-        placeholder="e.g., Withdrawn by requesting office, unit replaced, duplicate entry…"
+        placeholder="e.g., Withdrawn by office, duplicate entry…"
       />
     </ConfirmDialog>
   )
@@ -256,13 +254,13 @@ export function AddRemarkDialog({
   function handleConfirm() {
     if (!request) return
     if (!remark.trim()) {
-      setError('Enter an administrative remark before saving.')
+      setError('Enter a remark before saving.')
       return
     }
     addAdminRemark(request.id, remark)
     pushToast({
-      title: 'Administrative remark saved',
-      description: `Remark added to ${request.ticketNumber} and recorded in the audit log.`,
+      title: 'Remark saved',
+      description: `Added to ${request.ticketNumber}.`,
       variant: 'success',
     })
     onClose()
@@ -273,14 +271,14 @@ export function AddRemarkDialog({
       open={open}
       onClose={onClose}
       onConfirm={handleConfirm}
-      title="Add administrative remark"
-      description={`Record an official note on ${request.ticketNumber}. Previous remarks remain preserved in the request history.`}
-      confirmLabel="Save remark"
+      title="Add Remark"
+      description={`Add a note to ${request.ticketNumber}.`}
+      confirmLabel="Save Remark"
       size="md"
     >
       <RequestSummaryBlock request={request} />
       <TextareaField
-        label="Administrative remark"
+        label="Remark"
         required
         rows={4}
         value={remark}
@@ -289,7 +287,7 @@ export function AddRemarkDialog({
           setRemark(event.target.value)
           if (event.target.value.trim()) setError('')
         }}
-        placeholder="Document coordination details, follow-up notes, or office instructions…"
+        placeholder="Add follow-up notes or instructions…"
       />
     </ConfirmDialog>
   )
@@ -327,7 +325,7 @@ export function UpdatePriorityDialog({
     updateRequestPriority(request.id, priority, remarks)
     pushToast({
       title: 'Priority updated',
-      description: `${request.ticketNumber} priority changed to ${priority}.`,
+      description: `${request.ticketNumber} set to ${priority}.`,
       variant: 'success',
     })
     onClose()
@@ -338,9 +336,9 @@ export function UpdatePriorityDialog({
       open={open}
       onClose={onClose}
       onConfirm={handleConfirm}
-      title="Update request priority"
-      description={`Adjust operational priority for ${request.ticketNumber}.`}
-      confirmLabel="Update priority"
+      title="Change Priority"
+      description={`Set priority for ${request.ticketNumber}.`}
+      confirmLabel="Save"
       confirmDisabled={priority === request.priority}
       size="sm"
     >

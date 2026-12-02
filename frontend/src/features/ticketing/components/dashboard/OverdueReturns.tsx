@@ -19,8 +19,8 @@ export function OverdueReturns({
   return (
     <Card className="overdue-card">
       <CardHeader
-        title="Overdue equipment returns"
-        subtitle="Borrowed units past their committed return date."
+        title="Overdue Returns"
+        subtitle="Borrowed items past due date."
         count={rows.length}
         actions={
           <Link to="/ticketing/equipment-borrowing" className="text-link">
@@ -45,8 +45,8 @@ export function OverdueReturns({
         <div className="overdue-empty">
           <EmptyState
             icon={CheckCircle2}
-            title="All returns are on schedule"
-            description="No borrowed equipment is past its committed return date."
+            title="No overdue returns"
+            description="All borrowed items are on schedule."
             compact
           />
         </div>
@@ -83,8 +83,8 @@ export function OverdueReturns({
       )}
       <p className="overdue-card__note">
         {rows.length > 0
-          ? `${rows.length} active loan${rows.length === 1 ? '' : 's'} require follow-up with the borrowing office.`
-          : 'Borrowing records are monitored against committed return dates.'}
+          ? `${rows.length} overdue ${rows.length === 1 ? 'loan needs' : 'loans need'} follow-up.`
+          : 'All loans are on schedule.'}
       </p>
     </Card>
   )

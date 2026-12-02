@@ -357,11 +357,9 @@
 }
 
 .ticketing-app .notfound-card__eyebrow {
-  color: var(--brand-700);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
 }
 
 .ticketing-app .notfound-card__title {

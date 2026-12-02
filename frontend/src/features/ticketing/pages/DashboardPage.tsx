@@ -93,8 +93,8 @@ export function DashboardPage() {
     window.setTimeout(() => {
       setRefreshing(false)
       pushToast({
-        title: 'Dashboard refreshed',
-        description: 'Operational data has been synchronized with current ITSD records.',
+        title: 'Dashboard updated',
+        description: 'Records are up to date.',
         variant: 'success',
       })
     }, 650)
@@ -108,13 +108,12 @@ export function DashboardPage() {
   return (
     <div className="dashboard-page">
       <PageHeader
-        eyebrow="Operations overview"
-        title="Operational dashboard"
-        description="A consolidated view of service requests, technician workload and equipment activity across the Information Technology Services Division."
+        title="Dashboard"
+        description="Overview of service requests, technician workload, and equipment loans."
         meta={
           <span className="page-meta">
             <span className="live-indicator" aria-hidden="true" />
-            Data as of {formatTime(NOW)} · {filtered.length} requests in view
+            Updated {formatTime(NOW)} · {filtered.length} requests
           </span>
         }
         actions={

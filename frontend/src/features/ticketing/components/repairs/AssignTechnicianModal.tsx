@@ -78,7 +78,7 @@ export function AssignTechnicianModal({
     })
     pushToast({
       title: isReassign ? 'Technician reassigned' : 'Technician assigned',
-      description: `${tech?.name ?? 'Technician'} is now assigned to ${request.ticketNumber}. Logged in audit trail.`,
+      description: `${tech?.name ?? 'Technician'} assigned to ${request.ticketNumber}.`,
       variant: 'success',
     })
     onClose()
@@ -88,11 +88,11 @@ export function AssignTechnicianModal({
     <Modal
       open={open}
       onClose={onClose}
-      title={isReassign ? 'Reassign technician' : 'Assign technician'}
+      title={isReassign ? 'Reassign Technician' : 'Assign Technician'}
       description={
         isReassign
-          ? `Transfer ${request.ticketNumber} to another ITSD technician. Reassignments are permanently recorded in the audit log.`
-          : `Select an available ITSD technician for ${request.ticketNumber} based on specialization and current workload.`
+          ? `Transfer ${request.ticketNumber} to another technician.`
+          : `Select a technician for ${request.ticketNumber}.`
       }
       size="lg"
       icon={
@@ -106,7 +106,7 @@ export function AssignTechnicianModal({
             Cancel
           </Button>
           <Button onClick={handleConfirm} disabled={!selectedTechId || unchangedTech}>
-            {isReassign ? 'Confirm reassignment' : 'Assign technician'}
+            {isReassign ? 'Reassign' : 'Assign'}
           </Button>
         </>
       }

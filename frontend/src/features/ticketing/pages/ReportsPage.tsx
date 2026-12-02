@@ -52,14 +52,14 @@ const REPORT_CATEGORIES: {
   description: string
   icon: LucideIcon
 }[] = [
-  { key: 'service-requests', label: 'Service Requests', description: 'Consolidated requests across all ITSD services', icon: Inbox },
-  { key: 'repairs', label: 'Hardware Repairs', description: 'Repair lifecycle, diagnoses, and verified completions', icon: Wrench },
-  { key: 'cctv', label: 'CCTV Reviews', description: 'Scheduled sessions, custodians, and client acknowledgments', icon: Video },
-  { key: 'borrowing', label: 'Equipment Borrowing', description: 'Borrowing requests, active loans, and return compliance', icon: Package },
-  { key: 'inventory', label: 'Equipment Inventory', description: 'PAR asset valuation, categories, and availability status', icon: Boxes },
-  { key: 'technicians', label: 'Technician Performance', description: 'Ticket assignments, workload utilization, and completion rates', icon: HardHat },
-  { key: 'offices', label: 'Office Requests', description: 'Service demand and completion breakdown by government office', icon: Building2 },
-  { key: 'operational', label: 'Monthly & Annual', description: 'Monthly volume trends and annual operational summary', icon: BarChart3 },
+  { key: 'service-requests', label: 'Service Requests', description: 'All requests across services', icon: Inbox },
+  { key: 'repairs', label: 'Repairs', description: 'Diagnoses and verified completions', icon: Wrench },
+  { key: 'cctv', label: 'CCTV Review', description: 'Schedules and acknowledgments', icon: Video },
+  { key: 'borrowing', label: 'Borrowing', description: 'Loans and return compliance', icon: Package },
+  { key: 'inventory', label: 'Inventory', description: 'Assets, categories, and PAR value', icon: Boxes },
+  { key: 'technicians', label: 'Technicians', description: 'Workload and completion rates', icon: HardHat },
+  { key: 'offices', label: 'Offices', description: 'Volume by government office', icon: Building2 },
+  { key: 'operational', label: 'Monthly Summary', description: 'Monthly trends and totals', icon: BarChart3 },
 ]
 
 interface ReportRow {
@@ -316,13 +316,12 @@ export function ReportsPage() {
       </div>
 
       <PageHeader
-        eyebrow="Administration"
-        title="Reports & Analytics"
-        description="Generate official ITSD operational reports from live system records with multi-facet filtering, visual breakdowns, printable layouts, and Excel/PDF export."
+        title="Reports"
+        description="Filter operational data and export printable or spreadsheet reports."
         actions={
           <div className="ops-header-actions no-print">
             <Button variant="secondary" icon={Printer} onClick={() => handlePrintOrPdf('print')}>
-              Print report
+              Print
             </Button>
             <Button variant="secondary" icon={FileText} onClick={() => handlePrintOrPdf('pdf')}>
               Export PDF
@@ -366,8 +365,8 @@ export function ReportsPage() {
                 { value: '7d', label: 'Last 7 days' },
                 { value: '30d', label: 'Last 30 days' },
                 { value: '90d', label: 'Last 90 days' },
-                { value: 'year', label: 'This year (2026)' },
-                { value: 'all', label: 'All records' },
+                { value: 'year', label: 'This year' },
+                { value: 'all', label: 'All Time' },
               ]}
               onChange={setDateRange}
               ariaLabel="Report date range"
@@ -377,7 +376,7 @@ export function ReportsPage() {
             <FilterSelect
               value={serviceType}
               options={[
-                { value: 'All', label: 'All service types' },
+                { value: 'All', label: 'All Types' },
                 ...SERVICE_TYPES.map((t) => ({ value: t, label: t })),
               ]}
               onChange={setServiceType}
@@ -388,7 +387,7 @@ export function ReportsPage() {
             <FilterSelect
               value={statusFilter}
               options={[
-                { value: 'All', label: 'All statuses' },
+                { value: 'All', label: 'All Statuses' },
                 ...REQUEST_STATUSES.map((s) => ({ value: s, label: s })),
               ]}
               onChange={setStatusFilter}
@@ -399,7 +398,7 @@ export function ReportsPage() {
             <FilterSelect
               value={officeFilter}
               options={[
-                { value: 'All', label: 'All offices' },
+                { value: 'All', label: 'All Offices' },
                 ...state.offices.map((o) => ({ value: o.code, label: `${o.code} · ${o.shortName}` })),
               ]}
               onChange={setOfficeFilter}
@@ -411,7 +410,7 @@ export function ReportsPage() {
             <FilterSelect
               value={techFilter}
               options={[
-                { value: 'All', label: 'All technicians' },
+                { value: 'All', label: 'All Technicians' },
                 ...state.technicians.map((t) => ({ value: t.id, label: t.name })),
               ]}
               onChange={setTechFilter}
@@ -439,9 +438,9 @@ export function ReportsPage() {
       {reportData.bars.length > 0 ? (
         <Card>
           <CardHeader
-            title={`${activeCategoryMeta.label} breakdown`}
-            subtitle="Visual distribution computed directly from live filtered ITSD records."
-            icon={<BarChart3 size={17} />}
+            title={`${activeCategoryMeta.label} Breakdown`}
+            subtitle="Live count from filtered records."
+            icon={<BarChart3 size={16} />}
           />
           <CardBody>
             <div className="report-bars">
@@ -464,7 +463,7 @@ export function ReportsPage() {
 
       <Card>
         <CardHeader
-          title={`${activeCategoryMeta.label} dataset`}
+          title={`${activeCategoryMeta.label} Records`}
           subtitle={activeCategoryMeta.description}
           count={reportData.rows.length}
         />
@@ -474,10 +473,10 @@ export function ReportsPage() {
             columns={columns}
             rowKey={(row) => row.id}
             pageSize={12}
-            emptyTitle="No report records match the selected filters"
-            emptyDescription="Broaden the date range, office, or status filters."
-            paginationLabel="report rows"
-            rowsLabel="Report preview table"
+            emptyTitle="No matching records"
+            emptyDescription="Adjust the date range, office, or status filters."
+            paginationLabel="rows"
+            rowsLabel="Report preview"
           />
         </CardBody>
       </Card>

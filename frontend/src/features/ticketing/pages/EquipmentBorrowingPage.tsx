@@ -149,8 +149,8 @@ export function EquipmentBorrowingPage() {
     window.setTimeout(() => {
       setRefreshing(false)
       pushToast({
-        title: 'Borrowing records synchronized',
-        description: `${activeLoans.length} active loans and ${allBorrowing.length} borrowing requests loaded.`,
+        title: 'Borrowing updated',
+        description: `${activeLoans.length} active loans loaded.`,
         variant: 'success',
       })
     }, 550)
@@ -158,7 +158,7 @@ export function EquipmentBorrowingPage() {
 
   const officeOptions = useMemo(
     () => [
-      { value: 'All', label: 'All offices' },
+      { value: 'All', label: 'All Offices' },
       ...state.offices.map((o) => ({ value: o.code, label: `${o.code} · ${o.shortName}` })),
     ],
     [state.offices],
@@ -167,7 +167,7 @@ export function EquipmentBorrowingPage() {
   const requestColumns: DataTableColumn<ServiceRequest>[] = [
     {
       key: 'ticket',
-      header: 'Ticket & equipment',
+      header: 'Ticket',
       sortValue: (req) => req.ticketNumber,
       render: (req) => {
         const unit = req.equipmentId
@@ -181,7 +181,7 @@ export function EquipmentBorrowingPage() {
             </div>
             <p className="request-cell__summary">{req.summary}</p>
             <div className="ops-equipment-tag">
-              <span>{req.equipment ?? 'Equipment pending'}</span>
+              <span>{req.equipment ?? 'Item pending'}</span>
               {unit ? <EquipmentStatusBadge status={unit.status} dot={false} /> : null}
             </div>
           </div>
@@ -190,7 +190,7 @@ export function EquipmentBorrowingPage() {
     },
     {
       key: 'requester',
-      header: 'Borrower & office',
+      header: 'Borrower',
       sortValue: (req) => req.requesterName,
       width: '20%',
       render: (req) => (
@@ -202,7 +202,7 @@ export function EquipmentBorrowingPage() {
     },
     {
       key: 'returnDate',
-      header: 'Expected return',
+      header: 'Return Date',
       sortValue: (req) => (req.expectedReturn ? new Date(req.expectedReturn).getTime() : 0),
       width: '125px',
       render: (req) => (
@@ -228,7 +228,7 @@ export function EquipmentBorrowingPage() {
     },
     {
       key: 'status',
-      header: 'Borrowing status',
+      header: 'Status',
       width: '138px',
       render: (req) => <BorrowingStatusBadge status={getEffectiveBorrowingStatus(req)} />,
     },
@@ -285,7 +285,7 @@ export function EquipmentBorrowingPage() {
               )}
             >
               <DropdownItem icon={Eye} onClick={() => openRequest(req.id)}>
-                View request details
+                View details
               </DropdownItem>
               {stage === 'Pending Review' ? (
                 <>
@@ -294,14 +294,14 @@ export function EquipmentBorrowingPage() {
                     icon={CheckCircle2}
                     onClick={() => setDecisionModal({ kind: 'approve', requestId: req.id })}
                   >
-                    Approve borrowing
+                    Approve
                   </DropdownItem>
                   <DropdownItem
                     icon={XCircle}
                     danger
                     onClick={() => setDecisionModal({ kind: 'reject', requestId: req.id })}
                   >
-                    Reject with reason
+                    Reject
                   </DropdownItem>
                 </>
               ) : null}
@@ -312,7 +312,7 @@ export function EquipmentBorrowingPage() {
                     icon={PackageCheck}
                     onClick={() => setDecisionModal({ kind: 'slip', requestId: req.id })}
                   >
-                    Complete Borrower Slip
+                    Issue Borrower Slip
                   </DropdownItem>
                 </>
               ) : null}
@@ -323,7 +323,7 @@ export function EquipmentBorrowingPage() {
                     icon={Undo2}
                     onClick={() => setReturnTarget({ loan: linkedLoan, request: req })}
                   >
-                    Process equipment return
+                    Record return
                   </DropdownItem>
                 </>
               ) : null}
@@ -332,10 +332,10 @@ export function EquipmentBorrowingPage() {
                 icon={Copy}
                 onClick={() => {
                   void navigator.clipboard?.writeText(req.ticketNumber)
-                  pushToast({ title: 'Ticket copied', description: req.ticketNumber, variant: 'success' })
+                  pushToast({ title: 'Copied', description: req.ticketNumber, variant: 'success' })
                 }}
               >
-                Copy ticket number
+                Copy ticket #
               </DropdownItem>
               {!isClosed && stage !== 'Pending Review' && stage !== 'Released' && stage !== 'Overdue' ? (
                 <DropdownItem
@@ -356,7 +356,7 @@ export function EquipmentBorrowingPage() {
   const loanColumns: DataTableColumn<EquipmentLoan>[] = [
     {
       key: 'equipment',
-      header: 'Equipment & PAR',
+      header: 'Equipment',
       render: (loan) => {
         const eq = state.equipment.find((e) => e.id === loan.equipmentId)
         return (
@@ -373,7 +373,7 @@ export function EquipmentBorrowingPage() {
     },
     {
       key: 'borrower',
-      header: 'Borrower & office',
+      header: 'Borrower',
       sortValue: (loan) => loan.borrowerName,
       render: (loan) => {
         const office = getOffice(loan.officeCode)
@@ -401,7 +401,7 @@ export function EquipmentBorrowingPage() {
     },
     {
       key: 'due',
-      header: 'Due date',
+      header: 'Due Date',
       sortValue: (loan) => new Date(loan.dueAt).getTime(),
       width: '140px',
       render: (loan) => {
@@ -413,7 +413,7 @@ export function EquipmentBorrowingPage() {
               {formatDate(loan.dueAt)}
             </span>
             <span className="stacked-cell__secondary" style={late ? { color: 'var(--danger)' } : undefined}>
-              {late ? `${days} ${days === 1 ? 'day' : 'days'} overdue` : 'Within schedule'}
+              {late ? `${days} ${days === 1 ? 'day' : 'days'} overdue` : 'On schedule'}
             </span>
           </div>
         )
@@ -421,7 +421,7 @@ export function EquipmentBorrowingPage() {
     },
     {
       key: 'status',
-      header: 'Loan status',
+      header: 'Status',
       width: '120px',
       render: (loan) => (
         <BorrowingStatusBadge status={isOverdue(loan.dueAt) ? 'Overdue' : 'Released'} />
@@ -431,7 +431,7 @@ export function EquipmentBorrowingPage() {
       key: 'action',
       header: 'Action',
       align: 'right',
-      width: '150px',
+      width: '130px',
       render: (loan) => {
         const linkedRequest = loan.requestId
           ? state.requests.find((r) => r.id === loan.requestId)
@@ -443,7 +443,7 @@ export function EquipmentBorrowingPage() {
               icon={Undo2}
               onClick={() => setReturnTarget({ loan, request: linkedRequest })}
             >
-              Process return
+              Return
             </Button>
           </div>
         )
@@ -454,20 +454,19 @@ export function EquipmentBorrowingPage() {
   return (
     <div className="ops-page">
       <PageHeader
-        eyebrow="Operations"
-        title="Equipment Borrowing Management"
-        description="Review formal borrowing letters, verify inventory availability, issue digitized ITSD Borrower Slips, and monitor active and overdue equipment returns."
+        title="Borrowing"
+        description="Approve borrowing requests, issue slips, and track equipment returns."
         meta={
           <span className="page-meta">
             <span className="live-indicator" aria-hidden="true" />
-            {activeLoans.length} active loans · {overdueRows.length} overdue returns · Updated{' '}
+            {activeLoans.length} active loans · {overdueRows.length} overdue · Updated{' '}
             {formatTime(NOW)}
           </span>
         }
         actions={
           <div className="ops-header-actions">
             <Button icon={Plus} onClick={() => setCreateOpen(true)}>
-              Log borrowing request
+              New Request
             </Button>
             <IconButton
               icon={RefreshCw}
@@ -488,11 +487,11 @@ export function EquipmentBorrowingPage() {
           onClick={() => setTab('requests')}
         >
           <div className="stat-card__head">
-            <span className="stat-card__label">Pending letters</span>
-            <span className="stat-card__icon"><Clock3 size={17} /></span>
+            <span className="stat-card__label">Pending</span>
+            <span className="stat-card__icon"><Clock3 size={16} /></span>
           </div>
           <p className="stat-card__value">{counts.pending}</p>
-          <p className="stat-card__meta">Awaiting availability review</p>
+          <p className="stat-card__meta">Awaiting review</p>
         </button>
 
         <button
@@ -501,11 +500,11 @@ export function EquipmentBorrowingPage() {
           onClick={() => setTab('requests')}
         >
           <div className="stat-card__head">
-            <span className="stat-card__label">Ready for slip</span>
-            <span className="stat-card__icon"><ThumbsUp size={17} /></span>
+            <span className="stat-card__label">Ready to Release</span>
+            <span className="stat-card__icon"><ThumbsUp size={16} /></span>
           </div>
           <p className="stat-card__value">{counts.approved}</p>
-          <p className="stat-card__meta">Approved for release</p>
+          <p className="stat-card__meta">Approved</p>
         </button>
 
         <button
@@ -514,11 +513,11 @@ export function EquipmentBorrowingPage() {
           onClick={() => setTab('active-loans')}
         >
           <div className="stat-card__head">
-            <span className="stat-card__label">Active loans</span>
-            <span className="stat-card__icon"><Package size={17} /></span>
+            <span className="stat-card__label">Active Loans</span>
+            <span className="stat-card__icon"><Package size={16} /></span>
           </div>
           <p className="stat-card__value">{activeLoans.length}</p>
-          <p className="stat-card__meta">Currently released units</p>
+          <p className="stat-card__meta">Checked out</p>
         </button>
 
         <button
@@ -527,11 +526,11 @@ export function EquipmentBorrowingPage() {
           onClick={() => setTab('overdue')}
         >
           <div className="stat-card__head">
-            <span className="stat-card__label">Overdue returns</span>
-            <span className="stat-card__icon"><AlertTriangle size={17} /></span>
+            <span className="stat-card__label">Overdue</span>
+            <span className="stat-card__icon"><AlertTriangle size={16} /></span>
           </div>
           <p className="stat-card__value">{overdueRows.length}</p>
-          <p className="stat-card__meta">Past committed due date</p>
+          <p className="stat-card__meta">Past due date</p>
         </button>
 
         <button
@@ -540,22 +539,22 @@ export function EquipmentBorrowingPage() {
           onClick={() => setTab('completed')}
         >
           <div className="stat-card__head">
-            <span className="stat-card__label">Returned &amp; closed</span>
-            <span className="stat-card__icon"><CheckCircle2 size={17} /></span>
+            <span className="stat-card__label">Returned</span>
+            <span className="stat-card__icon"><CheckCircle2 size={16} /></span>
           </div>
           <p className="stat-card__value">{counts.completed}</p>
-          <p className="stat-card__meta">Verified returns</p>
+          <p className="stat-card__meta">Closed</p>
         </button>
 
         <div className="stat-card stat-card--total">
           <div className="stat-card__head">
-            <span className="stat-card__label">Available units</span>
-            <span className="stat-card__icon"><PackageCheck size={17} /></span>
+            <span className="stat-card__label">Available</span>
+            <span className="stat-card__icon"><PackageCheck size={16} /></span>
           </div>
           <p className="stat-card__value">
             {state.equipment.filter((e) => e.status === 'Available').length}
           </p>
-          <p className="stat-card__meta">Eligible for borrowing</p>
+          <p className="stat-card__meta">Ready to lend</p>
         </div>
       </section>
 
@@ -563,20 +562,19 @@ export function EquipmentBorrowingPage() {
         <div className="ops-banner ops-banner--danger" role="region" aria-label="Overdue equipment returns">
           <div className="ops-banner__left">
             <span className="ops-banner__icon ops-banner__icon--danger" aria-hidden="true">
-              <AlertTriangle size={18} strokeWidth={2} />
+              <AlertTriangle size={17} strokeWidth={1.9} />
             </span>
             <div>
               <p className="ops-banner__title">
-                {overdueRows.length} borrowed equipment {overdueRows.length === 1 ? 'unit is' : 'units are'} overdue for return
+                {overdueRows.length} borrowed {overdueRows.length === 1 ? 'item is' : 'items are'} overdue
               </p>
               <p className="ops-banner__text">
-                Follow up with the borrowing offices and process return verification as soon as units
-                are turned over to ITSD.
+                Follow up with borrowing offices and record returns when received.
               </p>
             </div>
           </div>
           <Button size="sm" variant="danger" onClick={() => setTab('overdue')}>
-            View overdue loans
+            View Overdue
           </Button>
         </div>
       ) : null}
@@ -585,15 +583,15 @@ export function EquipmentBorrowingPage() {
         <CardHeader
           title={
             tab === 'active-loans'
-              ? 'Active released equipment'
+              ? 'Active Loans'
               : tab === 'overdue'
-                ? 'Overdue equipment returns'
+                ? 'Overdue Returns'
                 : tab === 'completed'
-                  ? 'Completed borrowing transactions'
-                  : 'Equipment borrowing requests'
+                  ? 'Completed Loans'
+                  : 'Borrowing Requests'
           }
-          subtitle="Equipment cannot be issued when unavailable; rejected requests require a recorded reason."
-          icon={<Package size={17} />}
+          subtitle="Only available equipment can be released."
+          icon={<Package size={16} />}
           count={tab === 'active-loans' || tab === 'overdue' ? filteredLoans.length : filteredRequests.length}
         />
 
@@ -601,10 +599,10 @@ export function EquipmentBorrowingPage() {
           <div className="ops-toolbar__tabs">
             <Tabs
               items={[
-                { id: 'requests', label: 'Borrowing requests', count: allBorrowing.length },
-                { id: 'active-loans', label: 'Active loans', count: activeLoans.length },
-                { id: 'overdue', label: 'Overdue returns', count: overdueRows.length },
-                { id: 'completed', label: 'Completed history', count: counts.completed },
+                { id: 'requests', label: 'Requests', count: allBorrowing.length },
+                { id: 'active-loans', label: 'Active Loans', count: activeLoans.length },
+                { id: 'overdue', label: 'Overdue', count: overdueRows.length },
+                { id: 'completed', label: 'Completed', count: counts.completed },
               ]}
               activeId={tab}
               onChange={(id) => setTab(id as BorrowingTab)}
@@ -616,7 +614,7 @@ export function EquipmentBorrowingPage() {
             <SearchInput
               value={search}
               onChange={setSearch}
-              placeholder="Search ticket #, borrower, tag #, PAR #…"
+              placeholder="Search ticket, borrower, tag, PAR…"
               compact
               aria-label="Search borrowing records"
               className="ops-toolbar__search"
@@ -654,14 +652,14 @@ export function EquipmentBorrowingPage() {
               pageSize={8}
               loading={refreshing}
               initialSort={{ key: 'due', direction: 'asc' }}
-              emptyTitle={tab === 'overdue' ? 'No overdue equipment' : 'No active equipment loans'}
+              emptyTitle={tab === 'overdue' ? 'No overdue items' : 'No active loans'}
               emptyDescription={
                 tab === 'overdue'
-                  ? 'All released units are currently within their committed return schedules.'
-                  : 'Released equipment will appear here until return verification is completed.'
+                  ? 'All loans are on schedule.'
+                  : 'Released equipment will appear here.'
               }
               paginationLabel="loans"
-              rowsLabel="Equipment loans table"
+              rowsLabel="Equipment loans"
             />
           ) : (
             <DataTable
@@ -672,10 +670,10 @@ export function EquipmentBorrowingPage() {
               loading={refreshing}
               onRowClick={(req) => openRequest(req.id)}
               initialSort={{ key: 'returnDate', direction: 'desc' }}
-              emptyTitle="No borrowing requests found"
-              emptyDescription="Log a formal borrowing letter request or adjust your filters."
-              paginationLabel="borrowing requests"
-              rowsLabel="Equipment borrowing requests"
+              emptyTitle="No borrowing requests"
+              emptyDescription="Create a request or adjust your filters."
+              paginationLabel="requests"
+              rowsLabel="Borrowing requests"
             />
           )}
         </CardBody>

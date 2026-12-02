@@ -77,8 +77,8 @@ export function ScheduleCctvModal({
       remarks,
     })
     pushToast({
-      title: isReschedule ? 'CCTV review rescheduled' : 'CCTV review scheduled',
-      description: `${request.ticketNumber} assigned to ${tech?.name ?? 'ITSD custodian'}. Logged in audit trail.`,
+      title: isReschedule ? 'Review rescheduled' : 'Review scheduled',
+      description: `${request.ticketNumber} assigned to ${tech?.name ?? 'custodian'}.`,
       variant: 'success',
     })
     onClose()
@@ -88,8 +88,8 @@ export function ScheduleCctvModal({
     <Modal
       open={open}
       onClose={onClose}
-      title={isReschedule ? 'Reschedule CCTV review' : 'Schedule CCTV review'}
-      description={`Confirm the onsite viewing schedule and assign authorized ITSD personnel for ${request.ticketNumber}.`}
+      title={isReschedule ? 'Reschedule Review' : 'Schedule CCTV Review'}
+      description={`Set the viewing schedule and custodian for ${request.ticketNumber}.`}
       size="md"
       icon={
         <span className="confirm-icon confirm-icon--default" aria-hidden="true">
@@ -102,14 +102,13 @@ export function ScheduleCctvModal({
             Cancel
           </Button>
           <Button onClick={handleConfirm}>
-            {isReschedule ? 'Save schedule change' : 'Confirm schedule'}
+            {isReschedule ? 'Save Schedule' : 'Confirm Schedule'}
           </Button>
         </>
       }
     >
-      <Callout tone="privacy" title="Onsite supervised viewing only">
-        CCTV footage must only be viewed inside the ITSD control station with authorized personnel
-        present. Public downloads or unauthorized footage sharing are disabled by policy.
+      <Callout tone="privacy" title="Supervised Viewing Only">
+        Footage must be viewed onsite at the ITSD station. Downloads and sharing are disabled.
       </Callout>
 
       <div className="decision-summary">

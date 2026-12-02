@@ -47,21 +47,21 @@ export function StatCards({
   }
 
   const cards: StatCardConfig[] = [
-    { key: 'total', label: 'Total Service Requests', value: stats.total, icon: ClipboardList, tone: 'total' },
-    { key: 'pending', label: 'Pending Requests', value: stats.pending, icon: Clock3, tone: 'pending', status: 'Pending' },
-    { key: 'approved', label: 'Approved Requests', value: stats.approved, icon: BadgeCheck, tone: 'approved', status: 'Approved' },
+    { key: 'total', label: 'Total Requests', value: stats.total, icon: ClipboardList, tone: 'total' },
+    { key: 'pending', label: 'Pending', value: stats.pending, icon: Clock3, tone: 'pending', status: 'Pending' },
+    { key: 'approved', label: 'Approved', value: stats.approved, icon: BadgeCheck, tone: 'approved', status: 'Approved' },
     { key: 'progress', label: 'In Progress', value: stats.inProgress, icon: LoaderCircle, tone: 'progress', status: 'In Progress' },
-    { key: 'completed', label: 'Completed Requests', value: stats.completed, icon: CheckCheck, tone: 'completed', status: 'Completed' },
-    { key: 'rejected', label: 'Rejected Requests', value: stats.rejected, icon: XCircle, tone: 'rejected', status: 'Rejected' },
+    { key: 'completed', label: 'Completed', value: stats.completed, icon: CheckCheck, tone: 'completed', status: 'Completed' },
+    { key: 'rejected', label: 'Rejected', value: stats.rejected, icon: XCircle, tone: 'rejected', status: 'Rejected' },
   ]
 
   const change = stats.totalChange
   const DeltaIcon = change === null || Math.abs(change) < 0.05 ? Minus : change > 0 ? TrendingUp : TrendingDown
   const totalMeta =
     range === 'year'
-      ? 'Year to date · all service types'
+      ? 'Year to date'
       : stats.previousTotal === null
-        ? 'No comparable prior period'
+        ? 'No prior data'
         : `${change !== null && change > 0 ? '+' : ''}${(change ?? 0).toFixed(1)}% vs prior period`
 
   return (
@@ -71,7 +71,7 @@ export function StatCards({
         const meta =
           card.key === 'total'
             ? totalMeta
-            : `${percentage(card.value, stats.total)}% of selected requests`
+            : `${percentage(card.value, stats.total)}% of total`
         return (
           <button
             type="button"

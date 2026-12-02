@@ -105,8 +105,8 @@ export function OfficeFormModal({
     <Modal
       open={open}
       onClose={onClose}
-      title={editing ? `Edit office · ${editing.code}` : 'Register government office'}
-      description="Maintain City Government of Valencia office records, representatives, and official contacts."
+      title={editing ? `Edit Office · ${editing.code}` : 'Add Office'}
+      description="Manage office details, representative, and contact info."
       size="md"
       icon={
         <span className="confirm-icon confirm-icon--default" aria-hidden="true">
@@ -116,7 +116,7 @@ export function OfficeFormModal({
       footer={
         <>
           <Button variant="secondary" onClick={onClose}>Cancel</Button>
-          <Button onClick={handleSave}>{editing ? 'Save changes' : 'Register office'}</Button>
+          <Button onClick={handleSave}>{editing ? 'Save Changes' : 'Add Office'}</Button>
         </>
       }
     >

@@ -9,26 +9,26 @@
    ========================================================================== */
 
 .ticketing-app {
-  /* Brand — indigo scale */
-  --brand-50: #f0f4ff;
-  --brand-100: #e0e9ff;
-  --brand-200: #c7d5fe;
-  --brand-300: #a4b6fc;
-  --brand-400: #8093f8;
-  --brand-500: #5d6df1;
-  --brand-600: #4449e0;
-  --brand-700: #3838c1;
-  --brand-800: #30309c;
-  --brand-900: #2c2f7a;
-  --brand-950: #1c1d4d;
+  /* Brand — restrained indigo scale */
+  --brand-50: #eef2ff;
+  --brand-100: #e0e7ff;
+  --brand-200: #c7d2fe;
+  --brand-300: #a5b4fc;
+  --brand-400: #818cf8;
+  --brand-500: #6366f1;
+  --brand-600: #4f46e5;
+  --brand-700: #4338ca;
+  --brand-800: #3730a3;
+  --brand-900: #312e81;
+  --brand-950: #1e1b4b;
 
   /* Back-compat aliases consumed by existing component styles */
   --navy-950: var(--brand-950);
-  --navy-900: #ffffff; /* sidebar surface */
+  --navy-900: #ffffff;
   --navy-800: #f8fafc;
-  --navy-700: #eef2f6; /* sidebar accent */
-  --navy-600: var(--brand-600); /* primary actions, links, active states */
-  --navy-500: var(--brand-700); /* primary hover */
+  --navy-700: #f1f5f9;
+  --navy-600: var(--brand-600);
+  --navy-500: var(--brand-700);
   --t-accent: var(--brand-600);
   --accent-strong: var(--brand-700);
   --logo-yellow: #f2c230;
@@ -38,15 +38,15 @@
   --surface: #ffffff;
   --panel: #f1f5f9;
   --panel-soft: #f8fafc;
-  --table-head: #f8fafc;
-  --hover: #f1f5f9;
-  --row-hover: #f8fafc;
+  --table-head: #f9fafb;
+  --hover: #f8fafc;
+  --row-hover: #f9fafb;
 
-  /* Borders */
-  --t-border: #e2e8f0;
-  --border-strong: #cbd5e1;
+  /* Borders — subtle hairline dividers */
+  --t-border: #e5e7eb;
+  --border-strong: #d1d5db;
   --border-subtle: #f1f5f9;
-  --t-sidebar-border: #e1e7ef;
+  --t-sidebar-border: #e5e7eb;
 
   /* Text */
   --text: #0f172a;
@@ -55,7 +55,7 @@
   --text-subtle: #94a3b8;
   --white: #ffffff;
 
-  /* Feedback / status (tinted formula) */
+  /* Feedback / status (restrained tinted semantic palette) */
   --pending-bg: #fffbeb;
   --pending-text: #b45309;
   --pending-border: #fde68a;
@@ -72,13 +72,13 @@
   --rejected-text: #be123c;
   --rejected-border: #fecdd3;
   --cancelled-bg: #f1f5f9;
-  --cancelled-text: #334155;
+  --cancelled-text: #475569;
   --cancelled-border: #e2e8f0;
-  --danger: #e11d48;
-  --danger-strong: #be123c;
+  --danger: #dc2626;
+  --danger-strong: #b91c1c;
   --success: #059669;
   --warning: #d97706;
-  --focus-ring: rgba(93, 109, 241, 0.3);
+  --focus-ring: rgba(79, 70, 229, 0.16);
 
   /* Layout */
   --sidebar-w: 256px;

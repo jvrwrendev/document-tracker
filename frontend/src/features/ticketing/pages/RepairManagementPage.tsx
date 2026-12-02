@@ -38,7 +38,12 @@ import {
 } from '../data/types'
 import { cx } from '../lib/cx'
 import { Avatar } from '../components/ui/Avatar'
-import { AvailabilityBadge, PriorityBadge, RepairStatusBadge } from '../components/ui/Badge'
+import {
+  AvailabilityBadge,
+  PriorityBadge,
+  REPAIR_STATUS_LABELS,
+  RepairStatusBadge,
+} from '../components/ui/Badge'
 import { Button } from '../components/ui/Button'
 import { Card, CardBody, CardHeader } from '../components/ui/Card'
 import { DataTable, type DataTableColumn } from '../components/ui/DataTable'
@@ -205,8 +210,8 @@ export function RepairManagementPage() {
   function handleStartWork(repair: ServiceRequest) {
     startRepairWork(repair.id)
     pushToast({
-      title: 'Repair moved to In Progress',
-      description: `${repair.ticketNumber} servicing has started. Logged in request history.`,
+      title: 'Repair started',
+      description: `${repair.ticketNumber} is now in progress.`,
       variant: 'success',
     })
   }
@@ -217,8 +222,8 @@ export function RepairManagementPage() {
     window.setTimeout(() => {
       setRefreshing(false)
       pushToast({
-        title: 'Repair queue refreshed',
-        description: `${allRepairs.length} hardware repair records synchronized.`,
+        title: 'Repairs updated',
+        description: `${allRepairs.length} records loaded.`,
         variant: 'success',
       })
     }, 550)
@@ -228,7 +233,7 @@ export function RepairManagementPage() {
     try {
       await navigator.clipboard.writeText(ticketNumber)
       pushToast({
-        title: 'Ticket number copied',
+        title: 'Copied',
         description: `${ticketNumber} copied to clipboard.`,
         variant: 'success',
       })
@@ -251,7 +256,7 @@ export function RepairManagementPage() {
   }[] = [
     {
       stage: 'Pending Review',
-      label: 'Pending review',
+      label: 'Pending',
       count: stageCounts['Pending Review'],
       meta: 'Awaiting approval',
       tone: 'pending',
@@ -259,7 +264,7 @@ export function RepairManagementPage() {
     },
     {
       stage: 'Approved',
-      label: 'Ready to assign',
+      label: 'Ready to Assign',
       count: stageCounts.Approved,
       meta: 'Needs technician',
       tone: 'approved',
@@ -269,31 +274,31 @@ export function RepairManagementPage() {
       stage: 'Assigned',
       label: 'Assigned',
       count: stageCounts.Assigned,
-      meta: 'Awaiting diagnostics',
+      meta: 'Queued for work',
       tone: 'assigned',
       icon: UserCheck,
     },
     {
       stage: 'In Progress',
-      label: 'In progress',
+      label: 'In Progress',
       count: stageCounts['In Progress'],
-      meta: 'Active servicing',
+      meta: 'Active repair',
       tone: 'progress',
       icon: Wrench,
     },
     {
       stage: 'Awaiting Verification',
-      label: 'Awaiting verification',
+      label: 'Awaiting Review',
       count: stageCounts['Awaiting Verification'],
-      meta: 'Review reports',
+      meta: 'Verify report',
       tone: 'verification',
       icon: ShieldCheck,
     },
     {
       stage: 'Completed',
-      label: 'Verified & closed',
+      label: 'Completed',
       count: stageCounts.Completed,
-      meta: 'Admin verified',
+      meta: 'Verified & closed',
       tone: 'completed',
       icon: CheckCircle2,
     },
@@ -301,8 +306,8 @@ export function RepairManagementPage() {
 
   const techOptions = useMemo(
     () => [
-      { value: 'All', label: 'All technicians' },
-      { value: 'unassigned', label: 'Unassigned only' },
+      { value: 'All', label: 'All Technicians' },
+      { value: 'unassigned', label: 'Unassigned' },
       ...state.technicians.map((tech) => ({ value: tech.id, label: tech.name })),
     ],
     [state.technicians],
@@ -310,7 +315,7 @@ export function RepairManagementPage() {
 
   const officeOptions = useMemo(
     () => [
-      { value: 'All', label: 'All offices' },
+      { value: 'All', label: 'All Offices' },
       ...state.offices.map((office) => ({
         value: office.code,
         label: `${office.code} · ${office.shortName}`,
@@ -322,7 +327,7 @@ export function RepairManagementPage() {
   const columns: DataTableColumn<ServiceRequest>[] = [
     {
       key: 'ticket',
-      header: 'Ticket & equipment',
+      header: 'Ticket',
       sortValue: (repair) => repair.ticketNumber,
       render: (repair) => (
         <div className="request-cell">
@@ -344,7 +349,7 @@ export function RepairManagementPage() {
     },
     {
       key: 'requester',
-      header: 'Requester & office',
+      header: 'Requester',
       sortValue: (repair) => repair.requesterName,
       width: '19%',
       render: (repair) => (
@@ -365,14 +370,14 @@ export function RepairManagementPage() {
     },
     {
       key: 'status',
-      header: 'Repair status',
+      header: 'Status',
       sortValue: (repair) => REPAIR_STATUSES.indexOf(getEffectiveRepairStatus(repair)),
-      width: '164px',
+      width: '148px',
       render: (repair) => <RepairStatusBadge status={getEffectiveRepairStatus(repair)} />,
     },
     {
       key: 'technician',
-      header: 'Assigned technician',
+      header: 'Technician',
       sortValue: (repair) => getTechnician(repair.assignedTechnicianId)?.name ?? 'zzz',
       width: '175px',
       render: (repair) => {
@@ -493,7 +498,7 @@ export function RepairManagementPage() {
               )}
             >
               <DropdownItem icon={Eye} onClick={() => openRequest(repair.id)}>
-                View repair details
+                View details
               </DropdownItem>
 
               {stage === 'Pending Review' ? (
@@ -503,14 +508,14 @@ export function RepairManagementPage() {
                     icon={CheckCircle2}
                     onClick={() => setModal({ kind: 'approve', requestId: repair.id })}
                   >
-                    Approve repair request
+                    Approve
                   </DropdownItem>
                   <DropdownItem
                     icon={XCircle}
                     danger
                     onClick={() => setModal({ kind: 'reject', requestId: repair.id })}
                   >
-                    Reject repair request
+                    Reject
                   </DropdownItem>
                 </>
               ) : null}
@@ -541,7 +546,7 @@ export function RepairManagementPage() {
 
               {stage === 'Assigned' ? (
                 <DropdownItem icon={Play} onClick={() => handleStartWork(repair)}>
-                  Mark work in progress
+                  Start work
                 </DropdownItem>
               ) : null}
 
@@ -550,7 +555,7 @@ export function RepairManagementPage() {
                   icon={Wrench}
                   onClick={() => setModal({ kind: 'report', requestId: repair.id })}
                 >
-                  {repair.diagnosis ? 'Update completion report' : 'Log completion report'}
+                  {repair.diagnosis ? 'Update report' : 'Add report'}
                 </DropdownItem>
               ) : null}
 
@@ -559,7 +564,7 @@ export function RepairManagementPage() {
                   icon={ShieldCheck}
                   onClick={() => setModal({ kind: 'verify', requestId: repair.id })}
                 >
-                  Verify &amp; close repair
+                  Verify &amp; close
                 </DropdownItem>
               ) : null}
 
@@ -568,7 +573,7 @@ export function RepairManagementPage() {
                 icon={MessageSquarePlus}
                 onClick={() => setModal({ kind: 'remark', requestId: repair.id })}
               >
-                Add admin remark
+                Add remark
               </DropdownItem>
               {!isClosed ? (
                 <DropdownItem
@@ -579,7 +584,7 @@ export function RepairManagementPage() {
                 </DropdownItem>
               ) : null}
               <DropdownItem icon={Copy} onClick={() => void copyTicket(repair.ticketNumber)}>
-                Copy ticket number
+                Copy ticket #
               </DropdownItem>
 
               {!isClosed && stage !== 'Pending Review' ? (
@@ -604,20 +609,19 @@ export function RepairManagementPage() {
   return (
     <div className="ops-page">
       <PageHeader
-        eyebrow="Operations"
-        title="Repair Management"
-        description="End-to-end hardware repair workflow — review incoming tickets, assign technicians with workload visibility, record completion reports, and verify completed repairs before closure."
+        title="Repairs"
+        description="Manage repair requests and technician assignments."
         meta={
           <span className="page-meta">
             <span className="live-indicator" aria-hidden="true" />
-            {tabCounts.active} active repairs · {stageCounts['Awaiting Verification']} awaiting
-            verification · {stageCounts.Approved} ready to assign · Updated {formatTime(NOW)}
+            {tabCounts.active} active · {stageCounts['Awaiting Verification']} awaiting review ·{' '}
+            {stageCounts.Approved} ready to assign · Updated {formatTime(NOW)}
           </span>
         }
         actions={
           <div className="ops-header-actions">
             <Button icon={Plus} onClick={() => setCreateOpen(true)}>
-              Log repair request
+              New Request
             </Button>
             <IconButton
               icon={RefreshCw}
@@ -645,7 +649,7 @@ export function RepairManagementPage() {
               <div className="stat-card__head">
                 <span className="stat-card__label">{item.label}</span>
                 <span className="stat-card__icon" aria-hidden="true">
-                  <Icon size={17} strokeWidth={1.9} />
+                  <Icon size={16} strokeWidth={1.8} />
                 </span>
               </div>
               <p className="stat-card__value">{item.count}</p>
@@ -656,20 +660,18 @@ export function RepairManagementPage() {
       </section>
 
       {stageCounts['Awaiting Verification'] > 0 ? (
-        <div className="ops-banner" role="region" aria-label="Pending repair verifications">
+        <div className="ops-banner" role="region" aria-label="Pending repair reviews">
           <div className="ops-banner__left">
             <span className="ops-banner__icon" aria-hidden="true">
-              <ShieldCheck size={18} strokeWidth={2} />
+              <ShieldCheck size={17} strokeWidth={1.9} />
             </span>
             <div>
               <p className="ops-banner__title">
-                {stageCounts['Awaiting Verification']} technician completion{' '}
-                {stageCounts['Awaiting Verification'] === 1 ? 'report awaits' : 'reports await'}{' '}
-                administrative verification
+                {stageCounts['Awaiting Verification']}{' '}
+                {stageCounts['Awaiting Verification'] === 1 ? 'report' : 'reports'} awaiting review
               </p>
               <p className="ops-banner__text">
-                Repairs cannot be closed until an ITSD administrator verifies the diagnosis, actions
-                performed, and parts replaced.
+                Verify technician completion reports before closing repairs.
               </p>
             </div>
           </div>
@@ -680,16 +682,16 @@ export function RepairManagementPage() {
               setStageFilter('All')
             }}
           >
-            Review pending verifications
+            Review Pending
           </Button>
         </div>
       ) : null}
 
       <Card>
         <CardHeader
-          title="Hardware repair queue"
-          subtitle="Follows the 8-stage ITSD repair lifecycle. Every assignment, reassignment, and verification is written to the audit trail."
-          icon={<Wrench size={17} />}
+          title="Repair Requests"
+          subtitle="Select a ticket to view details, reports, and history."
+          icon={<Wrench size={16} />}
           count={visibleRepairs.length}
         />
 
@@ -697,12 +699,12 @@ export function RepairManagementPage() {
           <div className="ops-toolbar__tabs">
             <Tabs
               items={[
-                { id: 'all', label: 'All repairs', count: tabCounts.all },
-                { id: 'needs-action', label: 'Needs action', count: tabCounts.needsAction },
-                { id: 'active', label: 'Active work', count: tabCounts.active },
-                { id: 'verification', label: 'Awaiting verification', count: tabCounts.verification },
+                { id: 'all', label: 'All', count: tabCounts.all },
+                { id: 'needs-action', label: 'Needs Action', count: tabCounts.needsAction },
+                { id: 'active', label: 'Active', count: tabCounts.active },
+                { id: 'verification', label: 'Awaiting Review', count: tabCounts.verification },
                 { id: 'completed', label: 'Completed', count: tabCounts.completed },
-                { id: 'closed', label: 'Rejected / Cancelled', count: tabCounts.closed },
+                { id: 'closed', label: 'Closed', count: tabCounts.closed },
               ]}
               activeId={tab}
               onChange={(id) => {
@@ -717,7 +719,7 @@ export function RepairManagementPage() {
             <SearchInput
               value={search}
               onChange={setSearch}
-              placeholder="Search ticket #, equipment, requester, technician…"
+              placeholder="Search ticket, equipment, requester, technician…"
               compact
               aria-label="Search repair requests"
               className="ops-toolbar__search"
@@ -725,8 +727,8 @@ export function RepairManagementPage() {
             <FilterSelect
               value={stageFilter}
               options={[
-                { value: 'All', label: 'All repair statuses' },
-                ...REPAIR_STATUSES.map((s) => ({ value: s, label: s })),
+                { value: 'All', label: 'All Statuses' },
+                ...REPAIR_STATUSES.map((s) => ({ value: s, label: REPAIR_STATUS_LABELS[s] })),
               ]}
               onChange={setStageFilter}
               ariaLabel="Filter by repair status"
@@ -755,7 +757,7 @@ export function RepairManagementPage() {
             <FilterSelect
               value={priorityFilter}
               options={[
-                { value: 'All', label: 'All priorities' },
+                { value: 'All', label: 'All Priorities' },
                 ...PRIORITIES.map((p) => ({ value: p, label: p })),
               ]}
               onChange={setPriorityFilter}
@@ -772,7 +774,7 @@ export function RepairManagementPage() {
             <div className="ops-active-filters__chips">
               {tab !== 'all' ? (
                 <span className="ops-chip">
-                  View: {tab.replace('-', ' ')}
+                  View: {tab === 'verification' ? 'Awaiting Review' : tab.replace('-', ' ')}
                   <button type="button" aria-label="Clear view filter" onClick={() => setTab('all')}>
                     <X size={12} />
                   </button>
@@ -780,10 +782,10 @@ export function RepairManagementPage() {
               ) : null}
               {stageFilter !== 'All' ? (
                 <span className="ops-chip">
-                  Stage: {stageFilter}
+                  Status: {REPAIR_STATUS_LABELS[stageFilter]}
                   <button
                     type="button"
-                    aria-label="Remove stage filter"
+                    aria-label="Remove status filter"
                     onClick={() => setStageFilter('All')}
                   >
                     <X size={12} />
@@ -839,7 +841,7 @@ export function RepairManagementPage() {
               ) : null}
             </div>
             <button type="button" className="ops-clear-btn" onClick={resetFilters}>
-              Clear all filters
+              Clear filters
             </button>
           </div>
         ) : null}
@@ -854,12 +856,12 @@ export function RepairManagementPage() {
             onRowClick={(repair) => openRequest(repair.id)}
             initialSort={{ key: 'updated', direction: 'desc' }}
             emptyTitle={
-              hasFilters ? 'No repair tickets match your filters' : 'No hardware repair tickets'
+              hasFilters ? 'No matching repairs' : 'No repair requests'
             }
             emptyDescription={
               hasFilters
-                ? 'Clear or adjust filters to inspect other tickets in the repair queue.'
-                : 'Log a hardware repair request to start tracking servicing and verification.'
+                ? 'Adjust or clear filters to view other repairs.'
+                : 'Create a repair request to start tracking.'
             }
             emptyAction={
               hasFilters ? (
@@ -868,26 +870,26 @@ export function RepairManagementPage() {
                 </Button>
               ) : (
                 <Button size="sm" icon={Plus} onClick={() => setCreateOpen(true)}>
-                  Log repair request
+                  New Request
                 </Button>
               )
             }
             paginationLabel="repairs"
-            rowsLabel="Hardware repair queue"
+            rowsLabel="Repair requests"
           />
         </CardBody>
       </Card>
 
       <Card>
         <CardHeader
-          title="Technician workload & assignment availability"
-          subtitle="Select any technician to filter the repair queue by their assigned tickets."
-          icon={<HardHat size={17} />}
+          title="Technician Workload"
+          subtitle="Select a technician to filter repairs."
+          icon={<HardHat size={16} />}
           count={workloadRows.length}
           actions={
             techFilter !== 'All' ? (
               <Button variant="ghost" size="sm" onClick={() => setTechFilter('All')}>
-                Show all technicians
+                Show all
               </Button>
             ) : undefined
           }

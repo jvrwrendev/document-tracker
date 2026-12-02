@@ -87,7 +87,7 @@ export function TechniciansPage() {
     toggleTechnicianActive(toggleTarget.id)
     pushToast({
       title: toggleTarget.active ? 'Technician deactivated' : 'Technician activated',
-      description: `${toggleTarget.name} status updated and recorded in the audit log.`,
+      description: `${toggleTarget.name} status updated.`,
       variant: 'info',
     })
     setToggleTarget(null)
@@ -125,7 +125,7 @@ export function TechniciansPage() {
     },
     {
       key: 'workload',
-      header: 'Workload & capacity',
+      header: 'Workload',
       sortValue: (row) => row.active,
       width: '185px',
       render: ({ technician, active, pending, inProgress, utilization }) => (
@@ -156,7 +156,7 @@ export function TechniciansPage() {
       render: ({ completed, totalAssigned }) => (
         <div className="stacked-cell" style={{ alignItems: 'flex-end' }}>
           <span className="stacked-cell__primary stacked-cell__primary--date">{completed}</span>
-          <span className="stacked-cell__secondary">of {totalAssigned} total</span>
+          <span className="stacked-cell__secondary">of {totalAssigned}</span>
         </div>
       ),
     },
@@ -169,7 +169,7 @@ export function TechniciansPage() {
     },
     {
       key: 'status',
-      header: 'Record',
+      header: 'Status',
       width: '92px',
       render: ({ technician }) => (
         <span className={cx('badge status-badge', technician.active ? 'badge--approved' : 'badge--cancelled')}>
@@ -185,7 +185,7 @@ export function TechniciansPage() {
       render: ({ technician }) => (
         <div className="table__actions" onClick={(e) => e.stopPropagation()}>
           <Dropdown
-            width={195}
+            width={168}
             menuLabel={`Actions for ${technician.name}`}
             trigger={(props) => (
               <button type="button" className="row-action" aria-label={`Actions for ${technician.name}`} {...props}>
@@ -194,7 +194,7 @@ export function TechniciansPage() {
             )}
           >
             <DropdownItem icon={Eye} onClick={() => setSelectedId(technician.id)}>
-              View assignments &amp; stats
+              View details
             </DropdownItem>
             <DropdownItem
               icon={Pencil}
@@ -203,7 +203,7 @@ export function TechniciansPage() {
                 setFormOpen(true)
               }}
             >
-              Edit technician
+              Edit
             </DropdownItem>
             <DropdownDivider />
             <DropdownItem
@@ -211,7 +211,7 @@ export function TechniciansPage() {
               danger={technician.active}
               onClick={() => setToggleTarget(technician)}
             >
-              {technician.active ? 'Deactivate record' : 'Activate record'}
+              {technician.active ? 'Deactivate' : 'Activate'}
             </DropdownItem>
           </Dropdown>
         </div>
@@ -224,9 +224,8 @@ export function TechniciansPage() {
   return (
     <div className="ops-page">
       <PageHeader
-        eyebrow="Resources"
-        title="Technician Management"
-        description="Maintain ITSD technical personnel records, monitor current assignment workloads, and track repair performance across the division."
+        title="Technicians"
+        description="Manage technical staff, availability, and ticket workload."
         actions={
           <Button
             icon={Plus}
@@ -235,7 +234,7 @@ export function TechniciansPage() {
               setFormOpen(true)
             }}
           >
-            Add technician
+            Add Technician
           </Button>
         }
       />
@@ -243,43 +242,43 @@ export function TechniciansPage() {
       <section className="stats-grid" aria-label="Technician summary">
         <div className="stat-card stat-card--total">
           <div className="stat-card__head">
-            <span className="stat-card__label">ITSD technicians</span>
-            <span className="stat-card__icon"><HardHat size={17} /></span>
+            <span className="stat-card__label">Total Staff</span>
+            <span className="stat-card__icon"><HardHat size={16} /></span>
           </div>
           <p className="stat-card__value">{state.technicians.length}</p>
-          <p className="stat-card__meta">{summary.active} active personnel</p>
+          <p className="stat-card__meta">{summary.active} active</p>
         </div>
         <div className="stat-card stat-card--approved">
           <div className="stat-card__head">
-            <span className="stat-card__label">Available now</span>
-            <span className="stat-card__icon"><UserCheck size={17} /></span>
+            <span className="stat-card__label">Available</span>
+            <span className="stat-card__icon"><UserCheck size={16} /></span>
           </div>
           <p className="stat-card__value">{summary.available}</p>
-          <p className="stat-card__meta">Ready for assignment</p>
+          <p className="stat-card__meta">Ready for work</p>
         </div>
         <div className="stat-card stat-card--progress">
           <div className="stat-card__head">
-            <span className="stat-card__label">Active tickets</span>
-            <span className="stat-card__icon"><Wrench size={17} /></span>
+            <span className="stat-card__label">Active Tickets</span>
+            <span className="stat-card__icon"><Wrench size={16} /></span>
           </div>
           <p className="stat-card__value">{summary.activeTickets}</p>
-          <p className="stat-card__meta">Assigned &amp; in progress</p>
+          <p className="stat-card__meta">In progress</p>
         </div>
         <div className="stat-card stat-card--completed">
           <div className="stat-card__head">
-            <span className="stat-card__label">Completed tickets</span>
-            <span className="stat-card__icon"><CheckCircle2 size={17} /></span>
+            <span className="stat-card__label">Completed</span>
+            <span className="stat-card__icon"><CheckCircle2 size={16} /></span>
           </div>
           <p className="stat-card__value">{summary.completedTickets}</p>
-          <p className="stat-card__meta">Verified completions</p>
+          <p className="stat-card__meta">Closed tickets</p>
         </div>
       </section>
 
       <Card>
         <CardHeader
-          title="Technical personnel & workload"
-          subtitle="Click any technician row to inspect ongoing repairs, completed history, and performance metrics."
-          icon={<HardHat size={17} />}
+          title="Technician Roster"
+          subtitle="Select a technician to view assignments and metrics."
+          icon={<HardHat size={16} />}
           count={filtered.length}
         />
 
@@ -288,7 +287,7 @@ export function TechniciansPage() {
             <SearchInput
               value={search}
               onChange={setSearch}
-              placeholder="Search name, position, specialization…"
+              placeholder="Search name, role, specialty…"
               compact
               aria-label="Search technicians"
               className="ops-toolbar__search"
@@ -296,7 +295,7 @@ export function TechniciansPage() {
             <FilterSelect
               value={availabilityFilter}
               options={[
-                { value: 'All', label: 'All availability' },
+                { value: 'All', label: 'All Availability' },
                 { value: 'Available', label: 'Available' },
                 { value: 'On Assignment', label: 'On Assignment' },
                 { value: 'On Leave', label: 'On Leave' },
@@ -310,9 +309,9 @@ export function TechniciansPage() {
             <FilterSelect
               value={activeFilter}
               options={[
-                { value: 'all', label: 'All records' },
-                { value: 'active', label: 'Active only' },
-                { value: 'inactive', label: 'Inactive only' },
+                { value: 'all', label: 'All Statuses' },
+                { value: 'active', label: 'Active' },
+                { value: 'inactive', label: 'Inactive' },
               ]}
               onChange={setActiveFilter}
               ariaLabel="Filter by active status"
@@ -342,8 +341,8 @@ export function TechniciansPage() {
             rowKey={(row) => row.technician.id}
             pageSize={10}
             onRowClick={(row) => setSelectedId(row.technician.id)}
-            emptyTitle="No technicians match your filters"
-            emptyDescription="Adjust filters or add a new ITSD technician record."
+            emptyTitle="No matching technicians"
+            emptyDescription="Adjust filters or add a technician."
             paginationLabel="technicians"
             rowsLabel="Technician roster"
           />
@@ -372,11 +371,11 @@ export function TechniciansPage() {
         open={Boolean(toggleTarget)}
         onClose={() => setToggleTarget(null)}
         onConfirm={handleConfirmToggle}
-        title={toggleTarget?.active ? 'Deactivate technician record?' : 'Activate technician record?'}
+        title={toggleTarget?.active ? 'Deactivate technician?' : 'Activate technician?'}
         description={
           toggleTarget?.active
-            ? `${toggleTarget.name} will be excluded from new technician assignments until reactivated.`
-            : `${toggleTarget?.name} will become eligible for repair and CCTV assignments.`
+            ? `${toggleTarget.name} will not be eligible for new assignments.`
+            : `${toggleTarget?.name} will be eligible for assignments.`
         }
         confirmLabel={toggleTarget?.active ? 'Deactivate' : 'Activate'}
         tone={toggleTarget?.active ? 'danger' : 'success'}

@@ -99,8 +99,8 @@ export function TechnicianFormModal({
     <Modal
       open={open}
       onClose={onClose}
-      title={editing ? `Edit technician · ${editing.name}` : 'Add ITSD technician'}
-      description="Manage ITSD technical personnel records for repair and CCTV work assignments."
+      title={editing ? `Edit Technician · ${editing.name}` : 'Add Technician'}
+      description="Manage staff details, availability, and ticket capacity."
       size="md"
       icon={
         <span className="confirm-icon confirm-icon--default" aria-hidden="true">
@@ -110,7 +110,7 @@ export function TechnicianFormModal({
       footer={
         <>
           <Button variant="secondary" onClick={onClose}>Cancel</Button>
-          <Button onClick={handleSave}>{editing ? 'Save changes' : 'Add technician'}</Button>
+          <Button onClick={handleSave}>{editing ? 'Save Changes' : 'Add Technician'}</Button>
         </>
       }
     >

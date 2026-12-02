@@ -64,7 +64,7 @@ export function AuditLogsPage() {
   const columns: DataTableColumn<AuditLogEntry>[] = [
     {
       key: 'id',
-      header: 'Log ID & timestamp',
+      header: 'Log ID',
       sortValue: (log) => new Date(log.timestamp).getTime(),
       width: '170px',
       render: (log) => (
@@ -76,7 +76,7 @@ export function AuditLogsPage() {
     },
     {
       key: 'action',
-      header: 'Action & affected record',
+      header: 'Action',
       sortValue: (log) => log.action,
       render: (log) => (
         <div className="stacked-cell">
@@ -89,7 +89,7 @@ export function AuditLogsPage() {
     },
     {
       key: 'diff',
-      header: 'Value change',
+      header: 'Change',
       width: '28%',
       render: (log) => (
         <div className="audit-diff">
@@ -101,7 +101,7 @@ export function AuditLogsPage() {
     },
     {
       key: 'actor',
-      header: 'Administrator',
+      header: 'User',
       sortValue: (log) => log.actor,
       width: '160px',
       render: (log) => (
@@ -137,22 +137,19 @@ export function AuditLogsPage() {
   return (
     <div className="ops-page">
       <PageHeader
-        eyebrow="Administration"
         title="Audit Logs"
-        description="Permanent, tamper-resistant administrative audit trail recording approvals, rejections, assignments, equipment releases, returns, CCTV scheduling, verifications, and system settings."
+        description="Read-only record of administrative actions and status changes."
       />
 
-      <Callout tone="info" title="Immutable administrative record">
-        Audit log entries are append-only and cannot be edited or deleted through the interface.
-        Every operational decision performed in the ITSD Admin Console is automatically recorded
-        here.
+      <Callout tone="info" title="Read-Only Log">
+        All operational actions are permanently logged and cannot be modified.
       </Callout>
 
       <Card>
         <CardHeader
-          title="Audit trail entries"
-          subtitle="Click any log entry to inspect complete before/after values and remarks."
-          icon={<ScrollText size={17} />}
+          title="Activity Log"
+          subtitle="Select a row to view full change details."
+          icon={<ScrollText size={16} />}
           count={filtered.length}
         />
 
@@ -161,14 +158,14 @@ export function AuditLogsPage() {
             <SearchInput
               value={search}
               onChange={setSearch}
-              placeholder="Search log ID, ticket #, action, administrator, remarks…"
+              placeholder="Search log ID, ticket, action, user…"
               compact
               aria-label="Search audit logs"
               className="ops-toolbar__search"
             />
             <FilterSelect
               value={moduleFilter}
-              options={modules.map((m) => ({ value: m, label: m === 'All' ? 'All modules' : m }))}
+              options={modules.map((m) => ({ value: m, label: m === 'All' ? 'All Modules' : m }))}
               onChange={setModuleFilter}
               ariaLabel="Filter by module"
               icon={<Filter size={14} />}
@@ -178,7 +175,7 @@ export function AuditLogsPage() {
             <FilterSelect
               value={dateFilter}
               options={[
-                { value: 'all', label: 'All time' },
+                { value: 'all', label: 'All Time' },
                 { value: '7d', label: 'Last 7 days' },
                 { value: '30d', label: 'Last 30 days' },
               ]}
@@ -211,10 +208,10 @@ export function AuditLogsPage() {
             pageSize={12}
             onRowClick={(log) => setSelected(log)}
             initialSort={{ key: 'id', direction: 'desc' }}
-            emptyTitle="No audit log entries match your filters"
-            emptyDescription="Clear filters to inspect the full administrative audit trail."
-            paginationLabel="audit records"
-            rowsLabel="Audit logs table"
+            emptyTitle="No matching logs"
+            emptyDescription="Clear filters to view all entries."
+            paginationLabel="logs"
+            rowsLabel="Audit logs"
           />
         </CardBody>
       </Card>
@@ -222,8 +219,8 @@ export function AuditLogsPage() {
       <Modal
         open={Boolean(selected)}
         onClose={() => setSelected(null)}
-        title={selected ? `Audit entry · ${selected.id}` : 'Audit entry'}
-        description="Read-only permanent administrative accountability record."
+        title={selected ? `Log Entry · ${selected.id}` : 'Log Entry'}
+        description="Read-only audit record."
         size="md"
         icon={
           <span className="confirm-icon confirm-icon--default" aria-hidden="true">
@@ -241,7 +238,7 @@ export function AuditLogsPage() {
                   openRequest(id)
                 }}
               >
-                Open linked request
+                Open request
               </Button>
             ) : null}
             <Button onClick={() => setSelected(null)}>Close</Button>

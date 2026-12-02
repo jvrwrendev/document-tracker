@@ -26,8 +26,8 @@ export function PendingApprovals({
   return (
     <Card className="pending-card">
       <CardHeader
-        title="Pending approvals"
-        subtitle="Oldest submissions awaiting an administrative decision."
+        title="Pending Approvals"
+        subtitle="Oldest requests awaiting review."
         count={totalPending}
         actions={
           <Link to="/ticketing/service-requests?status=Pending" className="text-link">
@@ -55,7 +55,7 @@ export function PendingApprovals({
           <EmptyState
             icon={CheckCircle2}
             title="No pending approvals"
-            description="Every request in the selected period has been reviewed."
+            description="All requests have been reviewed."
             compact
           />
         </div>
@@ -95,10 +95,10 @@ export function PendingApprovals({
       <div className="pending-card__footer">
         <span className="pending-card__footer-note">
           <Inbox size={13} />
-          {totalPending > 0 ? `${totalPending} awaiting review` : 'Queue clear'}
+          {totalPending > 0 ? `${totalPending} pending` : 'Queue clear'}
         </span>
         <Link to="/ticketing/service-requests?status=Pending" className="pending-card__footer-link">
-          Review queue
+          Open queue
           <ArrowRight size={13} />
         </Link>
       </div>
